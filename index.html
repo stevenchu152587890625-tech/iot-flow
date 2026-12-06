@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>IOT FINAL // 實驗與報告流程圖</title>
-<meta name="description" content="物聯網期末報告 × iot.rkrint.com 實驗室 SOP 互動式箭頭流程圖，支援手機/PC 自動切換與本地進度勾選保存。" />
+<title>IOT FLOW // 物聯網期末報告流程圖</title>
+<meta name="description" content="物聯網期末報告多線向下交錯流程圖：GR、MoS₂、PL、TEM、Raman、XPS、XRD、IV、台科大 Time Response、Stability 與 Flexible Paper 各自獨立勾選並存本機。" />
 <meta name="theme-color" content="#111111" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23111111'/%3E%3Cpath d='M25 28h50M50 28v44M36 58l14 14 14-14' fill='none' stroke='%23ffffff' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23111111'/%3E%3Cpath d='M28 24v26l22 18 22-18V24M50 68v12' fill='none' stroke='%23ffffff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
 <script>
 (function(){
   try{
@@ -28,128 +28,111 @@
     --font-display: 'Anton', 'Noto Sans TC', sans-serif;
     --font-ui: 'Chakra Petch', 'Noto Sans TC', system-ui, sans-serif;
     --font-mono: 'Share Tech Mono', monospace;
-    --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    --ease: 0.18s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* ── 4 THEMES (aligned with iot.rkrint.com) ── */
   html[data-theme="mono"] {
-    --bg: #111111;
-    --bg-grad: linear-gradient(180deg, #161616 0%, #111111 55%, #0d0d0d 100%);
-    --fg: #d8d8d8;
-    --muted: #8a8a8a;
-    --panel: rgba(255,255,255,0.035);
-    --panel-solid: #191919;
-    --panel-hover: rgba(255,255,255,0.065);
+    --bg: #101012;
+    --bg-grad: linear-gradient(180deg, #161619 0%, #101012 100%);
+    --fg: #e5e5e7;
+    --muted: #8e8e93;
+    --card: #18181c;
+    --card-hover: #202026;
     --line: rgba(255,255,255,0.16);
     --line-soft: rgba(255,255,255,0.08);
     --accent: #ffffff;
-    --on-accent: #111111;
+    --on-accent: #101012;
     --done: #4ade80;
-    --done-bg: rgba(74, 222, 128, 0.10);
-    --done-bd: rgba(74, 222, 128, 0.45);
-    --warn: #fbbf24;
-    --warn-bg: rgba(251, 191, 36, 0.10);
-    --warn-bd: rgba(251, 191, 36, 0.40);
-    --urgent: #f87171;
-    --urgent-bg: rgba(248, 113, 113, 0.10);
-    --urgent-bd: rgba(248, 113, 113, 0.45);
-    --info: #38bdf8;
-    --info-bg: rgba(56, 189, 248, 0.10);
-    --info-bd: rgba(56, 189, 248, 0.40);
-    --arrow: rgba(255,255,255,0.45);
+    --done-bg: rgba(74, 222, 128, 0.12);
+    --done-bd: rgba(74, 222, 128, 0.55);
+    --lane-gr: #38bdf8;
+    --lane-mos2: #c084fc;
+    --lane-dev: #fbbf24;
+    --lane-char: #f472b6;
+    --arrow: rgba(255,255,255,0.34);
+    --arrow-cross: rgba(251,191,36,0.58);
+    --arrow-hi: #ffffff;
     --arrow-done: #4ade80;
-    --grid: rgba(255,255,255,0.035);
-    --header-bg: rgba(17,17,17,0.88);
+    --grid: rgba(255,255,255,0.032);
+    --header-bg: rgba(16,16,18,0.90);
   }
 
   html[data-theme="ultra"] {
     --bg: #120b24;
-    --bg-grad: linear-gradient(180deg, #1a0f33 0%, #120b24 60%, #0b0617 100%);
-    --fg: #ede9fe;
+    --bg-grad: linear-gradient(180deg, #1a0f33 0%, #0d071c 100%);
+    --fg: #f3e8ff;
     --muted: #a78bfa;
-    --panel: rgba(167,139,250,0.06);
-    --panel-solid: #1b1134;
-    --panel-hover: rgba(234,255,0,0.08);
+    --card: #1b1134;
+    --card-hover: #251746;
     --line: rgba(234,255,0,0.28);
     --line-soft: rgba(167,139,250,0.16);
     --accent: #eaff00;
     --on-accent: #120b24;
     --done: #4ade80;
-    --done-bg: rgba(74, 222, 128, 0.12);
-    --done-bd: rgba(74, 222, 128, 0.50);
-    --warn: #fbbf24;
-    --warn-bg: rgba(251, 191, 36, 0.12);
-    --warn-bd: rgba(251, 191, 36, 0.45);
-    --urgent: #fb7185;
-    --urgent-bg: rgba(251, 113, 133, 0.14);
-    --urgent-bd: rgba(251, 113, 133, 0.50);
-    --info: #38bdf8;
-    --info-bg: rgba(56, 189, 248, 0.12);
-    --info-bd: rgba(56, 189, 248, 0.45);
-    --arrow: rgba(234,255,0,0.55);
+    --done-bg: rgba(74, 222, 128, 0.14);
+    --done-bd: rgba(74, 222, 128, 0.55);
+    --lane-gr: #38bdf8;
+    --lane-mos2: #e879f9;
+    --lane-dev: #eaff00;
+    --lane-char: #fb7185;
+    --arrow: rgba(234,255,0,0.38);
+    --arrow-cross: rgba(232,121,249,0.62);
+    --arrow-hi: #eaff00;
     --arrow-done: #4ade80;
-    --grid: rgba(234,255,0,0.04);
-    --header-bg: rgba(18,11,36,0.90);
+    --grid: rgba(234,255,0,0.035);
+    --header-bg: rgba(18,11,36,0.92);
   }
 
   html[data-theme="light"] {
-    --bg: #f6f6f7;
-    --bg-grad: linear-gradient(180deg, #ffffff 0%, #f4f4f6 100%);
+    --bg: #f4f4f6;
+    --bg-grad: linear-gradient(180deg, #ffffff 0%, #f1f2f5 100%);
     --fg: #18181b;
     --muted: #64748b;
-    --panel: #ffffff;
-    --panel-solid: #ffffff;
-    --panel-hover: #f8fafc;
+    --card: #ffffff;
+    --card-hover: #f8fafc;
     --line: rgba(24,24,27,0.16);
     --line-soft: rgba(24,24,27,0.08);
     --accent: #dc2626;
     --on-accent: #ffffff;
     --done: #16a34a;
-    --done-bg: rgba(22, 163, 74, 0.08);
-    --done-bd: rgba(22, 163, 74, 0.45);
-    --warn: #d97706;
-    --warn-bg: rgba(217, 119, 6, 0.08);
-    --warn-bd: rgba(217, 119, 6, 0.40);
-    --urgent: #dc2626;
-    --urgent-bg: rgba(220, 38, 38, 0.08);
-    --urgent-bd: rgba(220, 38, 38, 0.40);
-    --info: #0284c7;
-    --info-bg: rgba(2, 132, 199, 0.08);
-    --info-bd: rgba(2, 132, 199, 0.40);
-    --arrow: rgba(24,24,27,0.38);
+    --done-bg: rgba(22, 163, 74, 0.09);
+    --done-bd: rgba(22, 163, 74, 0.55);
+    --lane-gr: #0284c7;
+    --lane-mos2: #9333ea;
+    --lane-dev: #d97706;
+    --lane-char: #e11d48;
+    --arrow: rgba(24,24,27,0.30);
+    --arrow-cross: rgba(217,119,6,0.58);
+    --arrow-hi: #dc2626;
     --arrow-done: #16a34a;
     --grid: rgba(24,24,27,0.04);
     --header-bg: rgba(255,255,255,0.92);
   }
 
   html[data-theme="dark"] {
-    --bg: #050505;
-    --bg-grad: linear-gradient(180deg, #0a0a0a 0%, #050505 100%);
-    --fg: #e5e5e5;
-    --muted: #888888;
-    --panel: rgba(255,255,255,0.03);
-    --panel-solid: #111111;
-    --panel-hover: rgba(239,68,68,0.07);
+    --bg: #050506;
+    --bg-grad: linear-gradient(180deg, #0b0b0d 0%, #050506 100%);
+    --fg: #ececef;
+    --muted: #86868b;
+    --card: #111114;
+    --card-hover: #18181d;
     --line: rgba(239,68,68,0.28);
     --line-soft: rgba(255,255,255,0.09);
     --accent: #ef4444;
     --on-accent: #ffffff;
     --done: #4ade80;
-    --done-bg: rgba(74, 222, 128, 0.10);
-    --done-bd: rgba(74, 222, 128, 0.45);
-    --warn: #fbbf24;
-    --warn-bg: rgba(251, 191, 36, 0.10);
-    --warn-bd: rgba(251, 191, 36, 0.40);
-    --urgent: #f87171;
-    --urgent-bg: rgba(248, 113, 113, 0.12);
-    --urgent-bd: rgba(248, 113, 113, 0.45);
-    --info: #38bdf8;
-    --info-bg: rgba(56, 189, 248, 0.10);
-    --info-bd: rgba(56, 189, 248, 0.40);
-    --arrow: rgba(239,68,68,0.55);
+    --done-bg: rgba(74, 222, 128, 0.12);
+    --done-bd: rgba(74, 222, 128, 0.55);
+    --lane-gr: #38bdf8;
+    --lane-mos2: #c084fc;
+    --lane-dev: #fbbf24;
+    --lane-char: #f87171;
+    --arrow: rgba(239,68,68,0.40);
+    --arrow-cross: rgba(251,191,36,0.55);
+    --arrow-hi: #ef4444;
     --arrow-done: #4ade80;
-    --grid: rgba(255,255,255,0.03);
-    --header-bg: rgba(5,5,5,0.90);
+    --grid: rgba(255,255,255,0.028);
+    --header-bg: rgba(5,5,6,0.92);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -159,11 +142,10 @@
     background-image: var(--bg-grad);
     color: var(--fg);
     font-family: var(--font-ui);
-    line-height: 1.55;
+    line-height: 1.45;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
-
   body::before {
     content: "";
     position: fixed;
@@ -172,11 +154,11 @@
     background-image:
       linear-gradient(to right, var(--grid) 1px, transparent 1px),
       linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-    background-size: 36px 36px;
+    background-size: 32px 32px;
     z-index: 0;
   }
 
-  /* ── TOP STICKY HUD ── */
+  /* ── TOPBAR ── */
   .topbar {
     position: sticky;
     top: 0;
@@ -187,57 +169,43 @@
     border-bottom: 1px solid var(--line);
   }
   .topbar-inner {
-    max-width: 1260px;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 10px 16px;
+    padding: 9px 16px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
   }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  .brand { display: flex; align-items: center; gap: 9px; }
   .brand-badge {
     font-family: var(--font-mono);
     font-size: 11px;
-    letter-spacing: 0.08em;
     padding: 3px 8px;
     border-radius: 6px;
     background: var(--accent);
     color: var(--on-accent);
     font-weight: 700;
   }
-  .brand-title {
-    font-weight: 700;
-    font-size: 15px;
-    letter-spacing: 0.04em;
-  }
-  .controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
+  .brand-title { font-weight: 700; font-size: 14.5px; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .seg {
     display: inline-flex;
     border: 1px solid var(--line);
     border-radius: 8px;
     overflow: hidden;
-    background: var(--panel);
+    background: var(--card);
   }
   .seg button {
     border: none;
     background: transparent;
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 12px;
-    padding: 5px 9px;
+    font-size: 11.5px;
+    padding: 5px 8px;
     cursor: pointer;
-    transition: var(--transition);
+    transition: var(--ease);
   }
   .seg button:hover { color: var(--fg); }
   .seg button.active {
@@ -248,28 +216,27 @@
   .btn-link {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     font-family: var(--font-mono);
-    font-size: 12px;
-    padding: 5px 10px;
+    font-size: 11.5px;
+    padding: 5px 9px;
     border-radius: 8px;
     border: 1px solid var(--line);
-    background: var(--panel);
+    background: var(--card);
     color: var(--fg);
     text-decoration: none;
     cursor: pointer;
-    transition: var(--transition);
+    transition: var(--ease);
   }
   .btn-link:hover { border-color: var(--accent); color: var(--accent); }
 
-  /* ── PROGRESS BAR ── */
   .progress-strip {
-    max-width: 1260px;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 0 16px 10px;
+    padding: 0 16px 9px;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
   }
   .progress-track {
     flex: 1;
@@ -283,650 +250,444 @@
     width: 0%;
     background: linear-gradient(90deg, var(--accent), var(--done));
     border-radius: 999px;
-    transition: width 0.35s ease;
+    transition: width 0.3s ease;
   }
   .progress-text {
     font-family: var(--font-mono);
     font-size: 12px;
-    color: var(--fg);
     white-space: nowrap;
   }
 
-  /* ── MAIN SHELL & PC/MOBILE RATIO SWITCHING ── */
+  /* ── LAYOUT SHELL (AUTO PC / MOBILE) ── */
   .shell {
     position: relative;
     z-index: 1;
     margin: 0 auto;
-    padding: 20px 16px 72px;
-    transition: max-width 0.25s ease;
+    padding: 18px 20px 64px;
+    transition: max-width 0.22s ease;
   }
-  /* Effective layout classes applied by JS (auto checks viewport < 860px) */
-  body.layout-pc .shell {
-    max-width: 1220px;
-    padding: 28px 28px 80px;
-  }
-  body.layout-mobile .shell {
-    max-width: 520px;
-    padding: 14px 12px 90px;
-  }
-  body.layout-mobile .topbar-inner {
-    max-width: 520px;
-    padding: 8px 12px;
-  }
-  body.layout-mobile .progress-strip {
-    max-width: 520px;
-    padding: 0 12px 8px;
-  }
-  /* Visual phone frame hint when user forces mobile on a wide desktop screen */
+  body.layout-pc .shell { max-width: 1260px; }
+  body.layout-mobile .shell { max-width: 500px; padding: 12px 10px 72px; }
+  body.layout-mobile .topbar-inner,
+  body.layout-mobile .progress-strip { max-width: 500px; padding-left: 10px; padding-right: 10px; }
   body.forced-mobile .shell {
-    margin-top: 14px;
+    margin-top: 12px;
     border: 1px solid var(--line);
-    border-radius: 24px;
+    border-radius: 22px;
     background: var(--bg);
     box-shadow: 0 24px 60px rgba(0,0,0,0.45);
   }
 
-  /* ── HERO ── */
-  .hero {
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--panel);
-    padding: 20px 22px;
-    margin-bottom: 18px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 14px;
-  }
-  body.layout-mobile .hero { padding: 14px 14px; }
-  .hero-kicker {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    color: var(--muted);
-    margin-bottom: 4px;
-  }
-  .hero h1 {
-    font-family: var(--font-display);
-    font-size: clamp(24px, 3.2vw, 38px);
-    letter-spacing: 0.04em;
-    line-height: 1.15;
-    font-weight: 400;
-  }
-  body.layout-mobile .hero h1 { font-size: 24px; }
-  .hero-sub {
-    font-size: 13px;
-    color: var(--muted);
-    margin-top: 6px;
-    max-width: 680px;
-  }
-  .hero-stats {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .stat-pill {
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 8px 12px;
-    background: var(--panel-solid);
-    min-width: 96px;
-  }
-  .stat-pill .num {
-    font-family: var(--font-mono);
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--accent);
-  }
-  .stat-pill .lbl {
-    font-size: 11px;
-    color: var(--muted);
-  }
-
-  /* ── FILTER & ACTION BAR ── */
-  .toolbar {
+  /* ── LEGEND + TOOLBAR ── */
+  .subbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 14px;
   }
-  .filters {
+  .legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-  }
-  .filter-btn {
-    border: 1px solid var(--line);
-    background: var(--panel);
-    color: var(--muted);
-    font-family: var(--font-ui);
+    align-items: center;
+    gap: 10px;
     font-size: 12px;
-    font-weight: 600;
-    padding: 6px 11px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: var(--transition);
+    color: var(--muted);
   }
-  .filter-btn:hover { color: var(--fg); border-color: var(--accent); }
-  .filter-btn.active {
-    background: var(--accent);
-    color: var(--on-accent);
-    border-color: var(--accent);
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
+  .lg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .lg-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .lg-line { width: 18px; height: 2px; display: inline-block; }
+  .lg-line.solid { background: var(--arrow); }
+  .lg-line.cross { background: var(--arrow-cross); border-top: 2px dashed var(--arrow-cross); height: 0; }
+  .lg-line.done { background: var(--done); }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 6px; }
   .act-btn {
     border: 1px solid var(--line);
-    background: var(--panel);
+    background: var(--card);
     color: var(--fg);
     font-family: var(--font-mono);
     font-size: 11px;
-    padding: 6px 10px;
-    border-radius: 8px;
+    padding: 5px 9px;
+    border-radius: 7px;
     cursor: pointer;
-    transition: var(--transition);
+    transition: var(--ease);
   }
   .act-btn:hover { border-color: var(--accent); color: var(--accent); }
-  .act-btn.danger:hover { border-color: var(--urgent); color: var(--urgent); }
+  .act-btn.danger:hover { border-color: #f87171; color: #f87171; }
 
-  /* ── FLOWCHART CANVAS ── */
-  .flowchart {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .phase-box {
-    width: 100%;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    background: var(--panel);
-    padding: 18px 18px 20px;
+  /* ── MULTI-LANE FLOWCHART STAGE ── */
+  .stage-wrap {
     position: relative;
-  }
-  body.layout-mobile .phase-box {
-    padding: 14px 12px 16px;
-    border-radius: 14px;
-  }
-  .phase-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 16px;
-    padding-bottom: 10px;
-    border-bottom: 1px dashed var(--line);
-  }
-  .phase-title-wrap {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .phase-num {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 700;
-    padding: 3px 9px;
-    border-radius: 6px;
-    background: var(--accent);
-    color: var(--on-accent);
-  }
-  .phase-title {
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-  }
-  body.layout-mobile .phase-title { font-size: 15px; }
-  .phase-progress {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--muted);
-    padding: 3px 9px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--panel-solid);
-  }
-  .phase-progress.all-done {
-    color: var(--done);
-    border-color: var(--done-bd);
-    background: var(--done-bg);
-  }
-
-  /* ── ARROWS BETWEEN PHASES & NODES ── */
-  .phase-arrow {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 6px 0;
     width: 100%;
   }
-  .phase-arrow svg {
-    display: block;
+
+  /* SVG arrows layer sitting behind nodes */
+  #flowSvg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
     overflow: visible;
   }
-  .phase-arrow-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--muted);
-    background: var(--panel-solid);
-    border: 1px solid var(--line);
-    padding: 2px 10px;
-    border-radius: 999px;
-    margin: 2px 0;
+  .edge-path {
+    fill: none;
+    stroke: var(--arrow);
+    stroke-width: 2.2;
+    transition: stroke 0.2s ease, stroke-width 0.2s ease, opacity 0.2s ease;
   }
-
-  /* Sequential vertical flow inside a track */
-  .flow-seq {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
+  .edge-path.is-cross {
+    stroke: var(--arrow-cross);
+    stroke-dasharray: 6 4;
   }
-  .node-arrow-v {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 4px 0;
-    color: var(--arrow);
+  .edge-path.is-done {
+    stroke: var(--arrow-done);
+    stroke-width: 2.6;
   }
-  .node-arrow-v.done { color: var(--arrow-done); }
-  .node-arrow-v .arrow-tag {
+  .edge-path.is-hi {
+    stroke: var(--arrow-hi);
+    stroke-width: 3.2;
+    opacity: 1 !important;
+  }
+  .edge-path.is-dim {
+    opacity: 0.16;
+  }
+  .edge-label-bg {
+    fill: var(--card);
+    stroke: var(--arrow-cross);
+    stroke-width: 1;
+  }
+  .edge-label-text {
+    fill: var(--fg);
     font-family: var(--font-mono);
     font-size: 10px;
-    color: var(--warn);
-    background: var(--warn-bg);
-    border: 1px solid var(--warn-bd);
-    padding: 1px 8px;
-    border-radius: 999px;
-    margin-bottom: 2px;
+    text-anchor: middle;
+    dominant-baseline: central;
   }
 
-  /* Horizontal row with arrows on PC, stacks vertically with down arrows on Mobile */
-  .flow-row {
-    display: flex;
-    align-items: stretch;
-    justify-content: center;
-    width: 100%;
-    gap: 0;
-  }
-  body.layout-mobile .flow-row {
-    flex-direction: column;
-    align-items: center;
-  }
-  .flow-row > .flow-node {
-    flex: 1 1 0;
-    min-width: 0;
-  }
-  body.layout-mobile .flow-row > .flow-node {
-    width: 100%;
-    flex: none;
-  }
-  .node-arrow-h {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 6px;
-    color: var(--arrow);
-    flex-shrink: 0;
-  }
-  .node-arrow-h.done { color: var(--arrow-done); }
-  .node-arrow-h .svg-h { display: block; }
-  .node-arrow-h .svg-v { display: none; }
-  body.layout-mobile .node-arrow-h {
-    padding: 4px 0;
-  }
-  body.layout-mobile .node-arrow-h .svg-h { display: none; }
-  body.layout-mobile .node-arrow-h .svg-v { display: block; }
-
-  /* Dual parallel tracks (GR vs MoS2) */
-  .dual-tracks {
+  /* Lane headers (PC 4 cols, Mobile 2 cols) */
+  .lane-headers {
+    position: relative;
+    z-index: 2;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-    width: 100%;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-bottom: 14px;
   }
-  body.layout-mobile .dual-tracks {
-    grid-template-columns: 1fr;
-    gap: 16px;
+  body.layout-mobile .lane-headers {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 10px;
   }
-  .track-col {
-    border: 1px solid var(--line-soft);
-    border-radius: 12px;
-    padding: 12px;
-    background: rgba(128,128,128,0.03);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  .track-label {
+  .lane-head {
+    text-align: center;
     font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.05em;
-    padding: 4px 12px;
-    border-radius: 999px;
+    letter-spacing: 0.04em;
+    padding: 6px 8px;
+    border-radius: 9px;
     border: 1px solid var(--line);
-    background: var(--panel-solid);
-    margin-bottom: 12px;
-    width: 100%;
-    text-align: center;
+    background: var(--card);
   }
-  .fork-svg-wrap, .merge-svg-wrap {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    overflow: visible;
-  }
-  body.layout-mobile .fork-svg-wrap svg.pc-only,
-  body.layout-mobile .merge-svg-wrap svg.pc-only { display: none; }
-  body.layout-pc .fork-svg-wrap svg.mobile-only,
-  body.layout-pc .merge-svg-wrap svg.mobile-only { display: none; }
+  body.layout-mobile .lane-head { font-size: 11px; padding: 5px 6px; }
+  .lane-head.gr { border-top: 3px solid var(--lane-gr); color: var(--lane-gr); }
+  .lane-head.mos2 { border-top: 3px solid var(--lane-mos2); color: var(--lane-mos2); }
+  .lane-head.dev { border-top: 3px solid var(--lane-dev); color: var(--lane-dev); }
+  .lane-head.char { border-top: 3px solid var(--lane-char); color: var(--lane-char); }
 
-  /* Branch grid for Phase 4 */
-  .branch-grid {
+  /* Flowchart Grid */
+  .flow-grid {
+    position: relative;
+    z-index: 2;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    width: 100%;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 28px;
+    row-gap: 48px;
+    align-items: start;
   }
-  body.layout-mobile .branch-grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  .branch-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
+  body.layout-mobile .flow-grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 14px;
+    row-gap: 36px;
   }
 
-  /* ── FLOWCHART NODE CARD ── */
-  .flow-node {
-    width: 100%;
+  /* Explicit grid placement on PC (4 columns) */
+  body.layout-pc .n-gr-make    { grid-column: 1; grid-row: 1; }
+  body.layout-pc .n-mos2-make  { grid-column: 2; grid-row: 1; }
+  body.layout-pc .n-cad-mask   { grid-column: 3; grid-row: 1; }
+  body.layout-pc .n-paper-flex { grid-column: 4; grid-row: 1; }
+
+  body.layout-pc .n-gr-demo    { grid-column: 1; grid-row: 2; }
+  body.layout-pc .n-mos2-pl    { grid-column: 2; grid-row: 2; }
+  body.layout-pc .n-evap-mask  { grid-column: 3; grid-row: 2; }
+  body.layout-pc .n-mos2-tem   { grid-column: 4; grid-row: 2; }
+
+  body.layout-pc .n-raman      { grid-column: 1; grid-row: 3; }
+  body.layout-pc .n-interface  { grid-column: 2; grid-row: 3; }
+  body.layout-pc .n-iv-test    { grid-column: 3; grid-row: 3; }
+  body.layout-pc .n-xps        { grid-column: 4; grid-row: 3; }
+
+  body.layout-pc .n-xrd        { grid-column: 1; grid-row: 4; }
+  body.layout-pc .n-ntust-tr   { grid-column: 2; grid-row: 4; }
+  body.layout-pc .n-stability  { grid-column: 3; grid-row: 4; }
+  body.layout-pc .n-sop-ref    { grid-column: 4; grid-row: 4; }
+
+  body.layout-pc .n-final      { grid-column: 1 / -1; grid-row: 5; max-width: 560px; justify-self: center; width: 100%; }
+
+  /* Mobile compact 2-column intersecting placement */
+  body.layout-mobile .n-gr-make    { grid-column: 1; grid-row: 1; }
+  body.layout-mobile .n-mos2-make  { grid-column: 2; grid-row: 1; }
+
+  body.layout-mobile .n-gr-demo    { grid-column: 1; grid-row: 2; }
+  body.layout-mobile .n-mos2-pl    { grid-column: 2; grid-row: 2; }
+
+  body.layout-mobile .n-raman      { grid-column: 1; grid-row: 3; }
+  body.layout-mobile .n-mos2-tem   { grid-column: 2; grid-row: 3; }
+
+  body.layout-mobile .n-cad-mask   { grid-column: 1; grid-row: 4; }
+  body.layout-mobile .n-interface  { grid-column: 2; grid-row: 4; }
+
+  body.layout-mobile .n-evap-mask  { grid-column: 1; grid-row: 5; }
+  body.layout-mobile .n-xps        { grid-column: 2; grid-row: 5; }
+
+  body.layout-mobile .n-iv-test    { grid-column: 1; grid-row: 6; }
+  body.layout-mobile .n-xrd        { grid-column: 2; grid-row: 6; }
+
+  body.layout-mobile .n-ntust-tr   { grid-column: 1; grid-row: 7; }
+  body.layout-mobile .n-stability  { grid-column: 2; grid-row: 7; }
+
+  body.layout-mobile .n-paper-flex { grid-column: 1 / -1; grid-row: 8; }
+  body.layout-mobile .n-sop-ref    { display: none; }
+  body.layout-mobile .n-final      { grid-column: 1 / -1; grid-row: 9; }
+
+  /* ── NODE CARD ── */
+  .node {
+    position: relative;
     border: 1.5px solid var(--line);
     border-radius: var(--radius);
-    background: var(--panel-solid);
-    padding: 13px 14px;
-    transition: var(--transition);
-    position: relative;
+    background: var(--card);
+    padding: 11px 12px;
+    transition: var(--ease);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.18);
   }
-  .flow-node:hover {
+  body.layout-mobile .node { padding: 9px 9px; border-radius: 10px; }
+  .node:hover {
     border-color: var(--accent);
-    transform: translateY(-1px);
+    background: var(--card-hover);
+    transform: translateY(-2px);
   }
-  .flow-node.is-done {
-    border-color: var(--done-bd);
-    background: linear-gradient(135deg, var(--done-bg), var(--panel-solid) 65%);
-  }
-  .flow-node.is-urgent:not(.is-done) {
-    border-color: var(--urgent-bd);
-  }
-  .flow-node.is-conditional:not(.is-done) {
-    border-style: dashed;
-    border-color: var(--warn-bd);
-  }
-  .flow-node.hidden-by-filter {
-    opacity: 0.24;
-    filter: grayscale(0.7);
+  .node.lane-gr   { border-left: 4px solid var(--lane-gr); }
+  .node.lane-mos2 { border-left: 4px solid var(--lane-mos2); }
+  .node.lane-dev  { border-left: 4px solid var(--lane-dev); }
+  .node.lane-char { border-left: 4px solid var(--lane-char); }
+  .node.lane-mix  { border-left: 4px solid var(--accent); border-style: solid; }
+  .node.is-cond:not(.is-done) { border-style: dashed; }
+  .node.is-done {
+    border-color: var(--done-bd) !important;
+    border-left: 4px solid var(--done) !important;
+    background: linear-gradient(135deg, var(--done-bg), var(--card) 70%);
   }
 
-  .node-top {
+  .node-row {
     display: flex;
     align-items: flex-start;
-    gap: 11px;
+    gap: 9px;
   }
-  .check-btn {
+  body.layout-mobile .node-row { gap: 7px; }
+
+  .chk {
     flex-shrink: 0;
-    width: 26px;
-    height: 26px;
-    margin-top: 1px;
-    border-radius: 8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
     border: 2px solid var(--line);
     background: transparent;
     color: transparent;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
     cursor: pointer;
-    transition: var(--transition);
+    transition: var(--ease);
+    margin-top: 1px;
   }
-  .check-btn:hover {
-    border-color: var(--done);
-    transform: scale(1.06);
-  }
-  .flow-node.is-done .check-btn {
+  .chk:hover { border-color: var(--done); transform: scale(1.08); }
+  .node.is-done .chk {
     background: var(--done);
     border-color: var(--done);
     color: #052e16;
   }
-  body.layout-mobile .check-btn {
-    width: 30px;
-    height: 30px;
-  }
+  body.layout-mobile .chk { width: 22px; height: 22px; font-size: 13px; }
 
-  .node-main { flex: 1; min-width: 0; }
-  .node-meta {
+  .node-body { flex: 1; min-width: 0; }
+  .node-tag-row {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 5px;
-    margin-bottom: 4px;
+    gap: 4px;
+    margin-bottom: 3px;
   }
-  .node-id {
+  .pill {
     font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--muted);
-  }
-  .tag {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    padding: 1px 6px;
+    font-size: 9.5px;
+    padding: 1px 5px;
     border-radius: 4px;
     border: 1px solid var(--line);
     color: var(--muted);
   }
-  .tag.sop { border-color: var(--info-bd); color: var(--info); background: var(--info-bg); }
-  .tag.report { border-color: var(--urgent-bd); color: var(--urgent); background: var(--urgent-bg); }
-  .tag.cond { border-color: var(--warn-bd); color: var(--warn); background: var(--warn-bg); }
-  .tag.paper { border-color: var(--done-bd); color: var(--done); background: var(--done-bg); }
+  .pill.mix { border-color: var(--lane-dev); color: var(--lane-dev); }
+  .pill.cond { border-color: #fbbf24; color: #fbbf24; }
+  .pill.todo { border-color: #f87171; color: #f87171; }
+  .pill.paper { border-color: var(--done); color: var(--done); }
 
   .node-title {
-    font-size: 14.5px;
+    font-size: 14px;
     font-weight: 700;
-    color: var(--fg);
     cursor: pointer;
     user-select: none;
+    line-height: 1.3;
   }
-  .flow-node.is-done .node-title {
+  body.layout-mobile .node-title { font-size: 12.5px; }
+  .node.is-done .node-title {
     text-decoration: line-through;
     opacity: 0.72;
   }
-  .node-summary {
-    font-size: 12.5px;
+  .node-sub {
+    font-size: 11.5px;
     color: var(--muted);
-    margin-top: 4px;
+    margin-top: 3px;
+    line-height: 1.35;
   }
+  body.layout-mobile .node-sub { font-size: 10.5px; }
 
-  .node-foot {
+  .node-tools {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    margin-top: 9px;
-    padding-top: 8px;
+    gap: 6px;
+    margin-top: 7px;
+    padding-top: 6px;
     border-top: 1px solid var(--line-soft);
   }
-  .detail-toggle {
+  .mini-btn {
     border: none;
     background: transparent;
     color: var(--accent);
     font-family: var(--font-mono);
-    font-size: 11.5px;
+    font-size: 10.5px;
     cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 2px 0;
+    padding: 0;
   }
-  .detail-toggle:hover { text-decoration: underline; }
-  .node-time {
+  .mini-btn:hover { text-decoration: underline; }
+  .node-ts {
     font-family: var(--font-mono);
-    font-size: 10.5px;
-    color: var(--muted);
+    font-size: 9.5px;
+    color: var(--done);
   }
 
-  /* Expandable SOP / Details + Local Note */
-  .node-details {
+  .memo-box {
     display: none;
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px dashed var(--line);
-    font-size: 12.5px;
+    margin-top: 7px;
   }
-  .flow-node.is-open .node-details { display: block; }
-  .detail-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-bottom: 10px;
-  }
-  .detail-list li {
-    position: relative;
-    padding-left: 14px;
-    color: var(--fg);
-  }
-  .detail-list li::before {
-    content: "▸";
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-  }
-  .warn-box {
-    border: 1px solid var(--warn-bd);
-    background: var(--warn-bg);
-    color: var(--warn);
-    border-radius: 8px;
-    padding: 7px 10px;
-    font-size: 12px;
-    margin-bottom: 10px;
-  }
-  .param-table {
+  .node.memo-open .memo-box { display: block; }
+  .memo-box textarea {
     width: 100%;
-    border-collapse: collapse;
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    margin-bottom: 10px;
-  }
-  .param-table th, .param-table td {
-    border: 1px solid var(--line-soft);
-    padding: 4px 7px;
-    text-align: left;
-  }
-  .param-table th {
-    color: var(--muted);
-    background: var(--panel);
-  }
-
-  .memo-wrap {
-    margin-top: 8px;
-  }
-  .memo-label {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    color: var(--muted);
-    display: block;
-    margin-bottom: 4px;
-  }
-  .memo-input {
-    width: 100%;
-    min-height: 46px;
+    min-height: 44px;
     resize: vertical;
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: 7px;
     background: var(--bg);
     color: var(--fg);
     font-family: var(--font-ui);
-    font-size: 12px;
-    padding: 7px 9px;
+    font-size: 11.5px;
+    padding: 6px 8px;
   }
-  .memo-input:focus {
-    outline: none;
-    border-color: var(--accent);
-  }
+  .memo-box textarea:focus { outline: none; border-color: var(--accent); }
 
-  /* Paper Cards */
-  .paper-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin: 10px 0;
+  /* ── PAPER MODAL ── */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.68);
+    backdrop-filter: blur(6px);
+    z-index: 90;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
   }
-  body.layout-mobile .paper-grid { grid-template-columns: 1fr; }
-  .paper-card {
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 720px;
+    max-height: 85vh;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--card);
+    padding: 18px 20px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .modal-head h3 { font-size: 16px; }
+  .close-btn {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--fg);
+    border-radius: 8px;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-family: var(--font-mono);
+  }
+  .paper-list { display: grid; gap: 10px; }
+  .paper-item {
     border: 1px solid var(--line);
     border-radius: 10px;
-    padding: 10px 11px;
+    padding: 10px 12px;
     background: var(--bg);
   }
-  .paper-card h4 {
-    font-size: 12.5px;
-    color: var(--accent);
-    margin-bottom: 4px;
-  }
-  .paper-card .p-meta {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    color: var(--muted);
-    margin-bottom: 5px;
-  }
-  .paper-card p {
-    font-size: 12px;
-    color: var(--fg);
-  }
+  .paper-item h4 { font-size: 13px; color: var(--accent); margin-bottom: 3px; }
+  .paper-item .meta { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); margin-bottom: 5px; }
+  .paper-item p { font-size: 12px; color: var(--fg); }
 
-  /* Footer */
-  .footer {
-    text-align: center;
-    margin-top: 26px;
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    color: var(--muted);
-  }
-  .footer a { color: var(--accent); text-decoration: none; }
-  .footer a:hover { text-decoration: underline; }
-
-  /* Toast */
   .toast {
     position: fixed;
-    bottom: 20px;
+    bottom: 18px;
     left: 50%;
-    transform: translateX(-50%) translateY(20px);
+    transform: translateX(-50%) translateY(16px);
     background: var(--accent);
     color: var(--on-accent);
     font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 700;
-    padding: 8px 16px;
+    padding: 7px 14px;
     border-radius: 999px;
     opacity: 0;
     pointer-events: none;
-    transition: all 0.25s ease;
+    transition: all 0.22s ease;
     z-index: 100;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
   }
-  .toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .footer {
+    text-align: center;
+    margin-top: 26px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
   }
+  .footer a { color: var(--accent); text-decoration: none; }
 </style>
 </head>
 <body class="layout-pc">
@@ -935,989 +696,433 @@
   <div class="topbar-inner">
     <div class="brand">
       <span class="brand-badge">IOT // FLOW</span>
-      <span class="brand-title">物聯網期末報告 × LAB SOP 流程圖</span>
+      <span class="brand-title">物聯網期末報告 進度流程圖</span>
     </div>
     <div class="controls">
-      <div class="seg" role="group" aria-label="檢視比例切換">
-        <button type="button" data-set-view="mobile" title="強制手機比例">📱 手機</button>
-        <button type="button" data-set-view="pc" title="強制電腦比例">🖥 PC</button>
-        <button type="button" data-set-view="auto" title="依螢幕寬度自動切換">AUTO</button>
+      <div class="seg" role="group" aria-label="手機與PC比例切換">
+        <button type="button" data-set-view="mobile">📱 手機</button>
+        <button type="button" data-set-view="pc">🖥 PC</button>
+        <button type="button" data-set-view="auto">AUTO</button>
       </div>
-      <div class="seg" role="group" aria-label="主題模式">
-        <button type="button" data-set-theme="mono" title="Mono">M</button>
-        <button type="button" data-set-theme="ultra" title="Ultra">U</button>
-        <button type="button" data-set-theme="light" title="White">W</button>
-        <button type="button" data-set-theme="dark" title="Black">B</button>
+      <div class="seg" role="group" aria-label="主題">
+        <button type="button" data-set-theme="mono">M</button>
+        <button type="button" data-set-theme="ultra">U</button>
+        <button type="button" data-set-theme="light">W</button>
+        <button type="button" data-set-theme="dark">B</button>
       </div>
-      <a class="btn-link" href="https://iot.rkrint.com" target="_blank" rel="noopener">↗ iot.rkrint.com</a>
+      <a class="btn-link" href="https://iot.rkrint.com" target="_blank" rel="noopener">↗ 詳細 SOP</a>
     </div>
   </div>
   <div class="progress-strip">
     <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-    <div class="progress-text" id="progressText">0 / 19 (0%)</div>
+    <div class="progress-text" id="progressText">0 / 16 (0%)</div>
   </div>
 </header>
 
 <main class="shell">
-  <section class="hero">
-    <div>
-      <div class="hero-kicker">// GR × MoS₂ PHOTODETECTOR · END-TO-END WORKFLOW //</div>
-      <h1>物聯網期末報告 互動流程圖</h1>
-      <p class="hero-sub">
-        整合 <strong>iot.rkrint.com</strong> 實驗室標準 SOP（GR 製備、MoS₂ QDs 合成、PL/Abs、H₂ 純化、Ar 氣瓶）與期末報告待辦清單、條件分支與 Flexible MoS₂ 光感測器文獻資料。點擊任一步驟左側方框打勾，進度與實驗備註會自動儲存在本機瀏覽器。
-      </p>
-    </div>
-    <div class="hero-stats">
-      <div class="stat-pill">
-        <div class="num" id="statDone">0</div>
-        <div class="lbl">已完成步驟</div>
-      </div>
-      <div class="stat-pill">
-        <div class="num" id="statRemain">19</div>
-        <div class="lbl">尚待完成</div>
-      </div>
-      <div class="stat-pill">
-        <div class="num" id="statViewMode">PC</div>
-        <div class="lbl">目前排版比例</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="toolbar">
-    <div class="filters" role="group" aria-label="篩選步驟">
-      <button type="button" class="filter-btn active" data-filter="all">全部步驟</button>
-      <button type="button" class="filter-btn" data-filter="todo">只看未完成</button>
-      <button type="button" class="filter-btn" data-filter="done">只看已完成</button>
-      <button type="button" class="filter-btn" data-filter="report">期末報告重點</button>
+  <div class="subbar">
+    <div class="legend">
+      <span class="lg-item"><span class="lg-dot" style="background:var(--lane-gr)"></span>GR 線</span>
+      <span class="lg-item"><span class="lg-dot" style="background:var(--lane-mos2)"></span>MoS₂ 線</span>
+      <span class="lg-item"><span class="lg-dot" style="background:var(--lane-dev)"></span>遮罩／元件線</span>
+      <span class="lg-item"><span class="lg-dot" style="background:var(--lane-char)"></span>表徵／文獻線</span>
+      <span class="lg-item"><span class="lg-line solid"></span>主線向下</span>
+      <span class="lg-item"><span class="lg-line cross"></span>跨線交錯結合</span>
+      <span class="lg-item"><span class="lg-line done"></span>已完成</span>
     </div>
     <div class="actions">
-      <button type="button" class="act-btn" id="btnExpandAll">展開全部細節</button>
+      <button type="button" class="act-btn" id="btnPaperModal">📄 看 Flexible Paper 資料</button>
       <button type="button" class="act-btn" id="btnExport">匯出進度</button>
-      <button type="button" class="act-btn" id="btnImport">匯入進度</button>
-      <button type="button" class="act-btn danger" id="btnReset">清除勾選</button>
+      <button type="button" class="act-btn" id="btnImport">匯入</button>
+      <button type="button" class="act-btn danger" id="btnReset">重置勾選</button>
       <input type="file" id="importFile" accept="application/json" style="display:none" />
+    </div>
+  </div>
+
+  <div class="lane-headers">
+    <div class="lane-head gr">🔬 GR 石墨烯線</div>
+    <div class="lane-head mos2">🧪 MoS₂ 材料線</div>
+    <div class="lane-head dev">⚡ 遮罩 & 元件電性</div>
+    <div class="lane-head char">📊 表徵 & 文獻線</div>
+  </div>
+
+  <section class="stage-wrap" id="stageWrap">
+    <svg id="flowSvg" aria-hidden="true"></svg>
+
+    <div class="flow-grid" id="flowGrid">
+
+      <!-- ROW 1 -->
+      <article class="node lane-gr n-gr-make" data-id="gr-make">
+        <div class="node-row">
+          <button type="button" class="chk" aria-label="勾選">✓</button>
+          <div class="node-body">
+            <div class="node-tag-row"><span class="pill">iot.rkrint.com</span></div>
+            <div class="node-title">石墨烯 (GR) 製備</div>
+            <div class="node-sub">CVD 成長 + 去銅轉印，確認有沒有成功</div>
+          </div>
+        </div>
+        <div class="node-tools">
+          <button type="button" class="mini-btn" data-toggle-memo>+ 備註</button>
+          <span class="node-ts" data-ts="gr-make"></span>
+        </div>
+        <div class="memo-box"><textarea data-memo="gr-make" placeholder="記錄 GR 是否成功 / 批次..."></textarea></div>
+      </article>
+
+      <article class="node lane-mos2 n-mos2-make" data-id="mos2-make">
+        <div class="node-row">
+          <button type="button" class="chk" aria-label="勾選">✓</button>
+          <div class="node-body">
+            <div class="node-tag-row"><span class="pill">iot.rkrint.com</span><span class="pill cond">目標 15 層</span></div>
+            <div class="node-title">MoS₂ QDs 合成 & 成膜</div>
+            <div class="node-sub">水熱合成、離心過濾 & 旋塗加熱成膜</div>
+          </div>
+        </div>
+        <div class="node-tools">
+          <button type="button" class="mini-btn" data-toggle-memo>+ 備註</button>
+          <span class="node-ts" data-ts="mos2-make"></span>
+        </div>
+        <div class="memo-box"><textarea data-memo="mos2-make" placeholder="記錄 MoS₂ 層數或成膜狀態..."></textarea></div>
+      </article>
+
+      <article class="node lane-dev n-cad-mask" data-id="cad-mask">
+        <div class="node-row">
+          <button type="button" class="chk" aria-label="勾選">✓</button>
+          <div class="node-body">
+            <div class="node-tag-row"><span class="pill todo">必拍</span></div>
+            <div class="node-title">AutoCAD 遮罩</div>
+            <div class="node-sub">自己畫的遮罩拍一下（吹一下）</div>
+          </div>
+        </div>
+        <div class="node-tools">
+          <button type="button" class="mini-btn" data-toggle-memo>+ 備註</button>
+          <span class="node-ts" data-ts="cad-mask"></span>
+        </div>
+        <div class="memo-box"><textarea data-memo="cad-mask" placeholder="記錄尺寸或照片位置..."></textarea></div>
+      </article>
+
+      <article class="node lane-char n-paper-flex" data-id="paper-flex">
+        <div class="node-row">
+          <button type="button" class="chk" aria-label="勾選">✓</button>
+          <div class="node-body">
+            <div class="node-tag-row"><span class="pill todo">原本缺</span><span class="pill paper">AI 已補 4 篇</span></div>
+            <div class="node-title">Flexible MoS₂ 光感測器 Paper</div>
+            <div class="node-sub">PET / PI 軟性基板響應度與彎折文獻對照</div>
+          </div>
+        </div>
+        <div class="node-tools">
+          <button type="button" class="mini-btn" data-open-paper>📄 展開 4 篇文獻</button>
+          <span class="node-ts" data-ts="paper-flex"></span>
+        </div>
+      </article>
+
+      <!-- ROW 2 -->
+      <article class="node lane-gr n-gr-demo" data-id="gr-demo">
+        <div class="node-row">
+          <button type="button" class="chk" aria-label="勾選">✓</button>
+          <div class="node-body">
+            <div class="node-tag-row"><span class="pill todo">報告 Demo</span></div>
+            <div class="node-title">不同比例 GR 轉移 Demo</div>
+            <div class="node-sub">整理不同比例的石墨烯轉移結果對照</div>
+          </div>
+        </div>
+        <div class="node-tools">
+          <button type="button" class="mini-btn" data-toggle-memo>+ 備註</button>
+          <span class="node-ts" data-ts="gr-demo"></span>
+        </div>
+        <div class="memo-box"><textarea data-memo="gr-demo" placeholder="記錄最佳轉移比例..."></textarea></div>
+      </article>
+
+      <article class="node lane-mos2 n-mos2-pl" data-id="mos2-pl">
+        <div class="node-row">
+          <button type="button" class="chk" aria-label="勾選">✓</button>
+          <div class="node-body">
+            <div class="node-tag-row"><span class="pill">iot.rkrint.com · 物理204</span></div>
+            <div class="node-title">PL / Abs 光譜</div>
+            <div class="node-sub">EzSpec 發射光譜 & 吸收譜量測確認</div>
+          </div>
+        </div>
+        <div class="node-tools">
+          <button type="button" class="mini-btn" data-toggle-memo>+ 備註</button>
+          <span class="node-ts" data-ts="mos2-pl"></span>
+        </div>
+        <div class="memo-box"><textarea data-memo="mos2-pl" placeholder="記錄 PL 峰值波長..."></textarea></div>
+      </article>
+
+      <article class="node lane-dev n-evap-mask" data-id="evap-mask">
+        <div class="node-row">
+          <button type="button" class="chk" aria-label="勾選">✓</button>
+          <div class="node-body">
+            <div class="node-tag-row"><span class="pill mix">三線結合</span><span class="pill todo">必拍</span></div>
+            <div class="node-title">蒸鍍遮罩結果</div>
+            <div class="node-sub">GR / MoS₂ + 遮罩蒸鍍電極結果拍一下</div>
+          </div>
+        </div>
+        <div class="node-tools">
+          <button type="button" class="mini-btn" data-toggle-memo>+ 備註</button>
+          <span class="node-ts" data-ts="evap-mask"></span>
+        </div>
+        <div class="memo-box"><textarea data-memo="evap-mask" placeholder="記錄電極金屬與厚度..."></textarea></div>
+      </article>
+
+      <article class="node lane-char n-mos2-tem" data-id="mos2-tem">
+        <div class="node-row">
+          <button type="button" class="chk" aria-label="勾選">✓</button>
+          <div class="node-body">
+            <div class="node-tag-row"><span class="pill todo">必放</span></div>
+            <div class="node-title">TEM 結果</div>
+            <div class="node-sub">MoS₂ QDs 粒徑分佈與晶格條紋圖</div>
+          </div>
+        </div>
+        <div class="node-tools">
+          <button type="button" class="mini-btn" data-toggle-memo>+ 備註</button>
+          <span class="node-ts" data-ts="mos2-tem"></span>
+        </div>
+        <div class="memo-box"><textarea data-memo="mos2-tem" placeholder="記錄粒徑平均值..."></textarea></div>
+      </article>
+
+      <!-- ROW 3 -->
+      <article class="node lane-gr n-raman" data-id="raman">
+        <div class="node-row">
+          <button type="button" class="chk" aria-label="勾選">✓</button>
+          <div class="node-body">
+            <div class="node-tag-row"><span class="pill todo">必放</span></div>
+            <div class="node-title">Raman Mapping</div>
+            <div class="node-sub">GR (2D/G) 與 MoS₂ 均勻度面掃描</div>
+          </div>
+        </div>
+        <div class="node-tools">
+          <button type="button" class="mini-btn" data-toggle-memo>+ 備註</button>
+          <span class="node-ts" data-ts="raman"></span>
+        </div>
+        <div class="memo-box"><textarea data-memo="raman" placeholder="記錄 Raman 特徵峰..."></textarea></div>
+      </article>
+
+      <article class="node lane-mix is-cond n-interface" data-id="interface">
+        <div class="node-row">
+          <button type="button" class="chk" aria-label="勾選">✓</button>
+          <div class="node-body">
+            <div class="node-tag-row"><span class="pill mix">GR × MoS₂ 結合</span><span class="pill cond">報告前盡力</span></div>
+            <div class="node-title">MoS₂ / GR Interface</div>
+            <div class="node-sub">驗證有沒有形成異質接面（看能否報告前做完）</div>
+          </div>
+        </div>
+        <div class="node-tools">
+          <button type="button" class="mini-btn" data-toggle-memo>+ 備註</button>
+          <span class="node-ts" data-ts="interface"></span>
+        </div>
+        <div class="memo-box"><textarea data-memo="interface" placeholder="記錄界面驗證結果..."></textarea></div>
+      </article>
+
+      <article class="node lane-dev n-iv-test" data-id="iv-test">
+        <div class="node-row">
+          <button type="button" class="chk" aria-label="勾選">✓</button>
+          <div class="node-body">
+            <div class="node-tag-row"><span class="pill todo">必拍</span><span class="pill cond">關鍵判準</span></div>
+            <div class="node-title">蒸鍍去測 IV 結果</div>
+            <div class="node-sub">拍一下 IV 曲線，確認 MoS₂ 15 層是否成功</div>
+          </div>
+        </div>
+        <div class="node-tools">
+          <button type="button" class="mini-btn" data-toggle-memo>+ 備註</button>
+          <span class="node-ts" data-ts="iv-test"></span>
+        </div>
+        <div class="memo-box"><textarea data-memo="iv-test" placeholder="記錄光暗電流比 / 是否達標..."></textarea></div>
+      </article>
+
+      <article class="node lane-char n-xps" data-id="xps">
+        <div class="node-row">
+          <button type="button" class="chk" aria-label="勾選">✓</button>
+          <div class="node-body">
+            <div class="node-tag-row"><span class="pill todo">接下來要做</span></div>
+            <div class="node-title">XPS 分析</div>
+            <div class="node-sub">Mo 3d / S 2p / C 1s 化學鍵結鑑定</div>
+          </div>
+        </div>
+        <div class="node-tools">
+          <button type="button" class="mini-btn" data-toggle-memo>+ 備註</button>
+          <span class="node-ts" data-ts="xps"></span>
+        </div>
+        <div class="memo-box"><textarea data-memo="xps" placeholder="記錄 XPS 峰位與氧化態..."></textarea></div>
+      </article>
+
+      <!-- ROW 4 -->
+      <article class="node lane-char n-xrd" data-id="xrd">
+        <div class="node-row">
+          <button type="button" class="chk" aria-label="勾選">✓</button>
+          <div class="node-body">
+            <div class="node-tag-row"><span class="pill todo">中央重測</span><span class="pill cond">失敗原因+改善</span></div>
+            <div class="node-title">中央測試 XRD（重測）</div>
+            <div class="node-sub">寫出上次失敗原因＋這次改善方式，再去重測拍一次</div>
+          </div>
+        </div>
+        <div class="node-tools">
+          <button type="button" class="mini-btn" data-toggle-memo>+ 填失敗/改善</button>
+          <span class="node-ts" data-ts="xrd"></span>
+        </div>
+        <div class="memo-box"><textarea data-memo="xrd" placeholder="1. 上次為何失敗：\n2. 本次改善作法："></textarea></div>
+      </article>
+
+      <article class="node lane-dev is-cond n-ntust-tr" data-id="ntust-tr">
+        <div class="node-row">
+          <button type="button" class="chk" aria-label="勾選">✓</button>
+          <div class="node-body">
+            <div class="node-tag-row"><span class="pill cond">IF IV 15層成功</span></div>
+            <div class="node-title">台科大 Time Response</div>
+            <div class="node-sub">量測光開關上升／下降時間響應</div>
+          </div>
+        </div>
+        <div class="node-tools">
+          <button type="button" class="mini-btn" data-toggle-memo>+ 備註</button>
+          <span class="node-ts" data-ts="ntust-tr"></span>
+        </div>
+        <div class="memo-box"><textarea data-memo="ntust-tr" placeholder="記錄 τ_rise / τ_decay..."></textarea></div>
+      </article>
+
+      <article class="node lane-dev n-stability" data-id="stability">
+        <div class="node-row">
+          <button type="button" class="chk" aria-label="勾選">✓</button>
+          <div class="node-body">
+            <div class="node-tag-row"><span class="pill todo">接下來要做</span></div>
+            <div class="node-title">Stability Test</div>
+            <div class="node-sub">長時間光照循環與元件穩定度測試</div>
+          </div>
+        </div>
+        <div class="node-tools">
+          <button type="button" class="mini-btn" data-toggle-memo>+ 備註</button>
+          <span class="node-ts" data-ts="stability"></span>
+        </div>
+        <div class="memo-box"><textarea data-memo="stability" placeholder="記錄測試時長與衰減率..."></textarea></div>
+      </article>
+
+      <article class="node lane-char n-sop-ref" data-id="sop-ref" style="opacity:0.85; border-style:dotted;">
+        <div class="node-row">
+          <div class="node-body">
+            <div class="node-tag-row"><span class="pill">快速連結</span></div>
+            <div class="node-title" style="cursor:default">詳細實驗室 SOP</div>
+            <div class="node-sub">需要精確克數、溫度、H₂/Ar 氣瓶開關順序時直接開原站查詢</div>
+          </div>
+        </div>
+        <div class="node-tools">
+          <a class="mini-btn" href="https://iot.rkrint.com" target="_blank" rel="noopener" style="text-decoration:none">↗ 前往 iot.rkrint.com</a>
+        </div>
+      </article>
+
+      <!-- ROW 5: FINAL MERGE -->
+      <article class="node lane-mix n-final" data-id="final-report">
+        <div class="node-row">
+          <button type="button" class="chk" aria-label="勾選">✓</button>
+          <div class="node-body">
+            <div class="node-tag-row"><span class="pill mix">全線匯合 · FINAL</span></div>
+            <div class="node-title">🎯 物聯網期末報告 總整完成</div>
+            <div class="node-sub">彙整所有實拍、光譜表徵、XRD 改善前後、IV/Time Response/Stability 與 Flexible Paper 比較表</div>
+          </div>
+        </div>
+        <div class="node-tools">
+          <button type="button" class="mini-btn" data-toggle-memo>+ 備註</button>
+          <span class="node-ts" data-ts="final-report"></span>
+        </div>
+        <div class="memo-box"><textarea data-memo="final-report" placeholder="報告日期、簡報連結或待確認事項..."></textarea></div>
+      </article>
+
     </div>
   </section>
 
-  <div class="flowchart" id="flowchartRoot">
-
-    <!-- ════════════════ PHASE 0: 設備與氣體前處理 ════════════════ -->
-    <section class="phase-box" data-phase="P0">
-      <div class="phase-head">
-        <div class="phase-title-wrap">
-          <span class="phase-num">PHASE 00</span>
-          <h2 class="phase-title">設備開機與氣體前處理</h2>
-        </div>
-        <span class="phase-progress" data-phase-prog="P0">0 / 2</span>
-      </div>
-
-      <div class="flow-row">
-        <article class="flow-node" data-id="S0-1" data-tags="sop">
-          <div class="node-top">
-            <button type="button" class="check-btn" aria-label="勾選完成">✓</button>
-            <div class="node-main">
-              <div class="node-meta">
-                <span class="node-id">STEP 01</span>
-                <span class="tag sop">iot.rkrint.com · GR / Ar SOP</span>
-              </div>
-              <div class="node-title">水冷機 & Ar / N₂ 氣體閥門開機檢查</div>
-              <div class="node-summary">確認水冷機開啟、N₂ 打開；Ar 主閥逆時針開、壓力閥順時針微加壓、中心閥開。</div>
-            </div>
-          </div>
-          <div class="node-foot">
-            <button type="button" class="detail-toggle">▸ 展開 SOP 與卸氣程序</button>
-            <span class="node-time" data-time="S0-1"></span>
-          </div>
-          <div class="node-details">
-            <ul class="detail-list">
-              <li><strong>水冷機：</strong>確認已開啟循環。</li>
-              <li><strong>Ar 氣瓶（左→右：出氣 / 加壓 / 主閥）：</strong>主閥逆時針轉開 → 加壓閥順時針微加壓 → 中心閥逆時針打開。</li>
-              <li><strong>N₂ 氣瓶：</strong>確認開啟供後續破真空使用。</li>
-              <li><strong>Ar 卸氣順序（結束時）：</strong>先順時針關主閥 → CVD 流量計開最大洩氣約 3 分鐘至歸零 → 關 CVD Ar 開關 → 轉鬆壓力閥。</li>
-            </ul>
-            <div class="memo-wrap">
-              <label class="memo-label">本機實驗備註（自動儲存）：</label>
-              <textarea class="memo-input" data-memo="S0-1" placeholder="記錄氣瓶餘壓或日期..."></textarea>
-            </div>
-          </div>
-        </article>
-
-        <div class="node-arrow-h" data-after="S0-1">
-          <svg class="svg-h" width="38" height="24" viewBox="0 0 38 24"><line x1="2" y1="12" x2="29" y2="12" stroke="currentColor" stroke-width="2.2"/><polyline points="23,6 31,12 23,18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <svg class="svg-v" width="24" height="30" viewBox="0 0 24 30"><line x1="12" y1="2" x2="12" y2="22" stroke="currentColor" stroke-width="2.2"/><polyline points="6,17 12,24 18,17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-
-        <article class="flow-node" data-id="S0-2" data-tags="sop">
-          <div class="node-top">
-            <button type="button" class="check-btn" aria-label="勾選完成">✓</button>
-            <div class="node-main">
-              <div class="node-meta">
-                <span class="node-id">STEP 02</span>
-                <span class="tag sop">iot.rkrint.com · H₂ 純化 SOP</span>
-              </div>
-              <div class="node-title">H₂ 氫氣純化器冷開機（升溫至 420°C）</div>
-              <div class="node-summary">銀色右鍵主電源 ON → V4/V2 開 → 升溫 420°C → 開 H₂ 瓶 → 紅珠對紅線 → 氣壓計 ≈ 0.5 開 V3。</div>
-            </div>
-          </div>
-          <div class="node-foot">
-            <button type="button" class="detail-toggle">▸ 展開開關機 SOP</button>
-            <span class="node-time" data-time="S0-2"></span>
-          </div>
-          <div class="node-details">
-            <div class="warn-box">⚠ 最底下銀色開關：左邊聲音模組損壞不用開，只開<strong>右邊主電源</strong>！</div>
-            <ul class="detail-list">
-              <li><strong>啟動：</strong>開主電源 → 開左上 V4 (INERT GAS) & 右上 V2 (BLEED) 通 N₂ → 等升溫到 <strong>420°C</strong>。</li>
-              <li><strong>進氫：</strong>開上方黑色 H₂ 入口 → H₂ 瓶依序（鬆右主閥 → 緊中加壓 → 開左出氣）→ 關 V4、開左下 V1 (FEED) → 調紅珠至紅線 → 左上氣壓計 ≈ 0.5 → 開右下 V3 (PURE H₂)。</li>
-              <li><strong>關閉順序：</strong>緊 H₂ 右主閥歸零 → 關 V3、流速計開最大洩壓 → 鬆中、緊左 → 關 V1 與黑閥 → 開 V4 調銀球至銀線沖洗 → 關主電源等 5 分鐘 → 關 V4 排空歸零才關 V2。</li>
-            </ul>
-            <div class="memo-wrap">
-              <label class="memo-label">本機實驗備註（自動儲存）：</label>
-              <textarea class="memo-input" data-memo="S0-2" placeholder="記錄升溫完成時間或氣壓..."></textarea>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ARROW PHASE 0 -> PHASE 1 (FORK) -->
-    <div class="phase-arrow">
-      <div class="fork-svg-wrap">
-        <svg class="pc-only" width="520" height="44" viewBox="0 0 520 44" style="color:var(--arrow)">
-          <line x1="260" y1="0" x2="260" y2="18" stroke="currentColor" stroke-width="2.2"/>
-          <line x1="120" y1="18" x2="400" y2="18" stroke="currentColor" stroke-width="2.2"/>
-          <line x1="120" y1="18" x2="120" y2="36" stroke="currentColor" stroke-width="2.2"/>
-          <polyline points="114,31 120,38 126,31" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <line x1="400" y1="18" x2="400" y2="36" stroke="currentColor" stroke-width="2.2"/>
-          <polyline points="394,31 400,38 406,31" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <svg class="mobile-only" width="24" height="32" viewBox="0 0 24 32" style="color:var(--arrow)">
-          <line x1="12" y1="0" x2="12" y2="24" stroke="currentColor" stroke-width="2.2"/>
-          <polyline points="6,19 12,26 18,19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <span class="phase-arrow-label">雙軌並行：GR 石墨烯 × MoS₂ QDs 材料製備</span>
-    </div>
-
-    <!-- ════════════════ PHASE 1: 雙軌材料製備 ════════════════ -->
-    <section class="phase-box" data-phase="P1">
-      <div class="phase-head">
-        <div class="phase-title-wrap">
-          <span class="phase-num">PHASE 01</span>
-          <h2 class="phase-title">雙軌材料製備（GR 石墨烯 ∥ MoS₂ QDs 薄膜）</h2>
-        </div>
-        <span class="phase-progress" data-phase-prog="P1">0 / 7</span>
-      </div>
-
-      <div class="dual-tracks">
-        <!-- LEFT TRACK: GR -->
-        <div class="track-col">
-          <div class="track-label">🔬 軌道 A · GR 石墨烯製備與轉移</div>
-          <div class="flow-seq">
-
-            <article class="flow-node" data-id="S1-G1" data-tags="sop">
-              <div class="node-top">
-                <button type="button" class="check-btn" aria-label="勾選完成">✓</button>
-                <div class="node-main">
-                  <div class="node-meta">
-                    <span class="node-id">STEP 03A</span>
-                    <span class="tag sop">GR SEC 01–03</span>
-                  </div>
-                  <div class="node-title">PMMA 配製 + Cu 片清洗 + 樟腦秤重</div>
-                  <div class="node-summary">PMMA 0.2 g / 丙酮 10 mL (500 rpm/8 hr)；Cu 1×1 cm×4 清洗吹乾後再秤樟腦 1.22 mg。</div>
-                </div>
-              </div>
-              <div class="node-foot">
-                <button type="button" class="detail-toggle">▸ 展開配比細節</button>
-                <span class="node-time" data-time="S1-G1"></span>
-              </div>
-              <div class="node-details">
-                <ul class="detail-list">
-                  <li><strong>PMMA：</strong>0.2 g + 丙酮 10 mL，500 rpm 攪拌 8 hr（約 2% w/v）。</li>
-                  <li><strong>Cu 準備：</strong>裁切 1×1 cm × 4 片 → HCl 3 min → 紅水 3 min → 黃水 3 min → N₂ 槍吹乾。</li>
-                  <li><strong>樟腦秤重：</strong>1.22 mg（⚠ 務必等 Cu 吹乾後再秤，避免揮發）。</li>
-                </ul>
-                <div class="memo-wrap">
-                  <label class="memo-label">本機實驗備註：</label>
-                  <textarea class="memo-input" data-memo="S1-G1" placeholder="記錄樟腦實際秤重或批次..."></textarea>
-                </div>
-              </div>
-            </article>
-
-            <div class="node-arrow-v" data-after="S1-G1">
-              <svg width="24" height="28" viewBox="0 0 24 28"><line x1="12" y1="2" x2="12" y2="20" stroke="currentColor" stroke-width="2.2"/><polyline points="6,15 12,22 18,15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-
-            <article class="flow-node" data-id="S1-G2" data-tags="sop">
-              <div class="node-top">
-                <button type="button" class="check-btn" aria-label="勾選完成">✓</button>
-                <div class="node-main">
-                  <div class="node-meta">
-                    <span class="node-id">STEP 04A</span>
-                    <span class="tag sop">GR SEC 05–09</span>
-                  </div>
-                  <div class="node-title">CVD 抽真空、五段爐管生長與放涼取出</div>
-                  <div class="node-summary">抽至 ≤ 2.0×10⁻² → 灌 Ar 放樣品 → Prg0→1 五段生長（Stage 4 開樟腦加熱）→ N₂ 破真空取出。</div>
-                </div>
-              </div>
-              <div class="node-foot">
-                <button type="button" class="detail-toggle">▸ 展開爐管參數表</button>
-                <span class="node-time" data-time="S1-G2"></span>
-              </div>
-              <div class="node-details">
-                <table class="param-table">
-                  <thead><tr><th>Stage</th><th>時間</th><th>溫度</th><th>Ar</th><th>H₂</th><th>備註</th></tr></thead>
-                  <tbody>
-                    <tr><td>1</td><td>60m</td><td>980°C</td><td>200</td><td>—</td><td>升溫退火</td></tr>
-                    <tr><td>2</td><td>20m</td><td>980°C</td><td>—</td><td>100</td><td>還原</td></tr>
-                    <tr><td>3</td><td>10m</td><td>950°C</td><td>98</td><td>8</td><td>穩定</td></tr>
-                    <tr><td>4</td><td>10m</td><td>950°C</td><td>98</td><td>8</td><td>🔥氣體+樟腦 ON</td></tr>
-                    <tr><td>5</td><td>放涼</td><td>降溫</td><td>98</td><td>8</td><td>加熱全 OFF</td></tr>
-                  </tbody>
-                </table>
-                <ul class="detail-list">
-                  <li>取出：關 Ar/H₂ → 關左開關 → 抽真空 2×10⁻² → 通 N₂ 至氣壓計歸零 → 降溫取出 → 關通外閥門。</li>
-                </ul>
-                <div class="memo-wrap">
-                  <label class="memo-label">本機實驗備註：</label>
-                  <textarea class="memo-input" data-memo="S1-G2" placeholder="記錄 CVD 真空度或異常..."></textarea>
-                </div>
-              </div>
-            </article>
-
-            <div class="node-arrow-v" data-after="S1-G2">
-              <svg width="24" height="28" viewBox="0 0 24 28"><line x1="12" y1="2" x2="12" y2="20" stroke="currentColor" stroke-width="2.2"/><polyline points="6,15 12,22 18,15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-
-            <article class="flow-node" data-id="S1-G3" data-tags="sop">
-              <div class="node-top">
-                <button type="button" class="check-btn" aria-label="勾選完成">✓</button>
-                <div class="node-main">
-                  <div class="node-meta">
-                    <span class="node-id">STEP 05A</span>
-                    <span class="tag sop">GR SEC 10–11</span>
-                  </div>
-                  <div class="node-title">APS 去銅蝕刻、撈膜清洗 & 去 PMMA</div>
-                  <div class="node-summary">(NH₄)₂S₂O₈ 6 g + DIW 70 mL 靜置 ~5 hr → 撈膜 → 紅/黃/DIW 各 1 hr → 去 PMMA（禁止超音波）。</div>
-                </div>
-              </div>
-              <div class="node-foot">
-                <button type="button" class="detail-toggle">▸ 展開轉移注意事項</button>
-                <span class="node-time" data-time="S1-G3"></span>
-              </div>
-              <div class="node-details">
-                <div class="warn-box">⚠ 去 PMMA 時<strong>切勿使用超音波震盪</strong>，以免石墨烯薄膜破裂脫落！</div>
-                <ul class="detail-list">
-                  <li>蝕刻液：(NH₄)₂S₂O₈ 6 g + DIW 70 mL（300–500 rpm 攪拌溶解）。</li>
-                  <li>GR/Cu 靜置約 5 hr 至銅完全溶解，用目標基板從下方撈起 GR/PMMA。</li>
-                  <li>清洗：紅水 1 hr → 黃水 1 hr → DIW 1 hr → 自然溶解 / 熱丙酮去 PMMA。</li>
-                </ul>
-                <div class="memo-wrap">
-                  <label class="memo-label">本機實驗備註：</label>
-                  <textarea class="memo-input" data-memo="S1-G3" placeholder="記錄轉移完整度..."></textarea>
-                </div>
-              </div>
-            </article>
-
-            <div class="node-arrow-v" data-after="S1-G3">
-              <svg width="24" height="28" viewBox="0 0 24 28"><line x1="12" y1="2" x2="12" y2="20" stroke="currentColor" stroke-width="2.2"/><polyline points="6,15 12,22 18,15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-
-            <article class="flow-node is-urgent" data-id="S1-G4" data-tags="report">
-              <div class="node-top">
-                <button type="button" class="check-btn" aria-label="勾選完成">✓</button>
-                <div class="node-main">
-                  <div class="node-meta">
-                    <span class="node-id">STEP 06A</span>
-                    <span class="tag report">期末報告必放</span>
-                  </div>
-                  <div class="node-title">Demo 不同比例的石墨烯轉移結果</div>
-                  <div class="node-summary">拍攝並整理不同比例/條件下的石墨烯轉移膜面比較圖，放入報告 Demo 頁面。</div>
-                </div>
-              </div>
-              <div class="node-foot">
-                <button type="button" class="detail-toggle">▸ 展開記錄重點</button>
-                <span class="node-time" data-time="S1-G4"></span>
-              </div>
-              <div class="node-details">
-                <ul class="detail-list">
-                  <li>比較不同蝕刻/轉移比例的破膜率、皺摺與覆蓋面積。</li>
-                  <li>整理成並排對照圖（實拍 + OM 顯微鏡照）供期末報告展示。</li>
-                </ul>
-                <div class="memo-wrap">
-                  <label class="memo-label">本機實驗備註：</label>
-                  <textarea class="memo-input" data-memo="S1-G4" placeholder="記錄最佳轉移比例參數..."></textarea>
-                </div>
-              </div>
-            </article>
-
-          </div>
-        </div>
-
-        <!-- RIGHT TRACK: MoS2 -->
-        <div class="track-col">
-          <div class="track-label">🧪 軌道 B · MoS₂ QDs 合成與成膜</div>
-          <div class="flow-seq">
-
-            <article class="flow-node" data-id="S1-M1" data-tags="sop">
-              <div class="node-top">
-                <button type="button" class="check-btn" aria-label="勾選完成">✓</button>
-                <div class="node-main">
-                  <div class="node-meta">
-                    <span class="node-id">STEP 03B</span>
-                    <span class="tag sop">MoS₂ SEC 01–04</span>
-                  </div>
-                  <div class="node-title">MoS₂ 前驅物配製 & 調 pH 6.5</div>
-                  <div class="node-summary">烤箱預熱 200°C/1 hr；(NH₄)₂MoS₄ 65 mg + GSH 308 mg；0.1M HCl 調 pH 6.5 後混合超音波 10 min。</div>
-                </div>
-              </div>
-              <div class="node-foot">
-                <button type="button" class="detail-toggle">▸ 展開配製 SOP</button>
-                <span class="node-time" data-time="S1-M1"></span>
-              </div>
-              <div class="node-details">
-                <ul class="detail-list">
-                  <li><strong>鉬源 (白蓋)：</strong>(NH₄)₂MoS₄ 65 mg + 超純水 25 mL → 超音波 10 min（有沉澱再加 10 min）。</li>
-                  <li><strong>硫源 (紅蓋)：</strong>GSH 308 mg + 超純水 50 mL（透明）。</li>
-                  <li><strong>0.1 M HCl：</strong>1 mL 12M HCl + 119 mL H₂O（通風櫥內操作）。</li>
-                  <li><strong>調 pH：</strong>目標 pH 6.5（pH 計不穩時滴 5–6 滴鹽酸搖勻），GSH 加入 (NH₄)₂MoS₄ 再超音波 10 min。</li>
-                </ul>
-                <div class="memo-wrap">
-                  <label class="memo-label">本機實驗備註：</label>
-                  <textarea class="memo-input" data-memo="S1-M1" placeholder="記錄實際 pH 值..."></textarea>
-                </div>
-              </div>
-            </article>
-
-            <div class="node-arrow-v" data-after="S1-M1">
-              <svg width="24" height="28" viewBox="0 0 24 28"><line x1="12" y1="2" x2="12" y2="20" stroke="currentColor" stroke-width="2.2"/><polyline points="6,15 12,22 18,15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-
-            <article class="flow-node" data-id="S1-M2" data-tags="sop">
-              <div class="node-top">
-                <button type="button" class="check-btn" aria-label="勾選完成">✓</button>
-                <div class="node-main">
-                  <div class="node-meta">
-                    <span class="node-id">STEP 04B</span>
-                    <span class="tag sop">MoS₂ SEC 05–11</span>
-                  </div>
-                  <div class="node-title">水熱 200°C/24hr → 離心過濾 & 保存</div>
-                  <div class="node-summary">153 室烤箱 24 hr → 8F 放涼 → 10,000 rpm/10 min 離心 → 0.22 μm 過濾 → 鋁箔 4°C 保存（留黑色廢料）。</div>
-                </div>
-              </div>
-              <div class="node-foot">
-                <button type="button" class="detail-toggle">▸ 展開純化與歸位清單</button>
-                <span class="node-time" data-time="S1-M2"></span>
-              </div>
-              <div class="node-details">
-                <ul class="detail-list">
-                  <li><strong>水熱：</strong>有 MoS₂ 字高壓釜 HCl 清洗 → 特氟龍內襯 → 153 室烤箱 200°C / 24 hr（手套與鑰匙回 8F，鎖門）。</li>
-                  <li><strong>純化：</strong>風扇吹 10 min → 8F 抽氣區放涼 → 從下方推出 → 對稱離心 10,000 rpm / 10 min → 先在空氣擠吸管再吸上清液 → 0.22 μm 濾膜過濾（離心三次換濾膜）。</li>
-                  <li><strong>儲存：</strong>約 2.5 瓶，PET 封口、標記、鋁箔避光，放冰箱右下角 4°C；<strong>務必保留黑色廢料</strong>做薄膜與成分分析。</li>
-                </ul>
-                <div class="memo-wrap">
-                  <label class="memo-label">本機實驗備註：</label>
-                  <textarea class="memo-input" data-memo="S1-M2" placeholder="記錄進烤箱與取出時間..."></textarea>
-                </div>
-              </div>
-            </article>
-
-            <div class="node-arrow-v" data-after="S1-M2">
-              <svg width="24" height="28" viewBox="0 0 24 28"><line x1="12" y1="2" x2="12" y2="20" stroke="currentColor" stroke-width="2.2"/><polyline points="6,15 12,22 18,15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-
-            <article class="flow-node" data-id="S1-M3" data-tags="sop report">
-              <div class="node-top">
-                <button type="button" class="check-btn" aria-label="勾選完成">✓</button>
-                <div class="node-main">
-                  <div class="node-meta">
-                    <span class="node-id">STEP 05B</span>
-                    <span class="tag sop">MoS₂ SEC 12</span>
-                    <span class="tag report">目標 15 層</span>
-                  </div>
-                  <div class="node-title">MoS₂ 薄膜製備（控溫旋塗/加熱成膜）</div>
-                  <div class="node-summary">基板放旋轉加熱器滴塗 MoS₂ 成膜（目標 15 層條件），注意控溫與樣本盒加強固定防脫落。</div>
-                </div>
-              </div>
-              <div class="node-foot">
-                <button type="button" class="detail-toggle">▸ 展開成膜注意事項</button>
-                <span class="node-time" data-time="S1-M3"></span>
-              </div>
-              <div class="node-details">
-                <div class="warn-box">⚠ 溫度過高會改變 MoS₂ 結構！樣本盒搬運需加強固定避免碰撞脫落。</div>
-                <ul class="detail-list">
-                  <li>製作目標 15 層 MoS₂ 薄膜供後續蒸鍍電極與 IV 測試（攸關台科大 Time Response 門檻）。</li>
-                  <li>同步保留適量樣品給 XRD / XPS / TEM 使用。</li>
-                </ul>
-                <div class="memo-wrap">
-                  <label class="memo-label">本機實驗備註：</label>
-                  <textarea class="memo-input" data-memo="S1-M3" placeholder="記錄加熱溫度、滴塗層數..."></textarea>
-                </div>
-              </div>
-            </article>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ARROW PHASE 1 -> PHASE 2 (MERGE) -->
-    <div class="phase-arrow">
-      <div class="merge-svg-wrap">
-        <svg class="pc-only" width="520" height="44" viewBox="0 0 520 44" style="color:var(--arrow)">
-          <line x1="120" y1="0" x2="120" y2="18" stroke="currentColor" stroke-width="2.2"/>
-          <line x1="400" y1="0" x2="400" y2="18" stroke="currentColor" stroke-width="2.2"/>
-          <line x1="120" y1="18" x2="400" y2="18" stroke="currentColor" stroke-width="2.2"/>
-          <line x1="260" y1="18" x2="260" y2="36" stroke="currentColor" stroke-width="2.2"/>
-          <polyline points="254,31 260,38 266,31" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <svg class="mobile-only" width="24" height="32" viewBox="0 0 24 32" style="color:var(--arrow)">
-          <line x1="12" y1="0" x2="12" y2="24" stroke="currentColor" stroke-width="2.2"/>
-          <polyline points="6,19 12,26 18,19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <span class="phase-arrow-label">材料完成 → 進入遮罩、蒸鍍與基礎電性拍攝</span>
-    </div>
-
-    <!-- ════════════════ PHASE 2: 元件製作、蒸鍍與基礎拍攝 ════════════════ -->
-    <section class="phase-box" data-phase="P2">
-      <div class="phase-head">
-        <div class="phase-title-wrap">
-          <span class="phase-num">PHASE 02</span>
-          <h2 class="phase-title">遮罩設計、蒸鍍與 IV 基礎拍攝</h2>
-        </div>
-        <span class="phase-progress" data-phase-prog="P2">0 / 3</span>
-      </div>
-
-      <div class="flow-row">
-        <article class="flow-node is-urgent" data-id="S2-1" data-tags="report">
-          <div class="node-top">
-            <button type="button" class="check-btn" aria-label="勾選完成">✓</button>
-            <div class="node-main">
-              <div class="node-meta">
-                <span class="node-id">STEP 07</span>
-                <span class="tag report">期末報告必拍</span>
-              </div>
-              <div class="node-title">自己畫的 AutoCAD 遮罩拍一下（吹一下）</div>
-              <div class="node-summary">展示自製 Shadow Mask 的 AutoCAD 設計圖與實體光罩（吹塵清潔照），凸顯自製工藝亮點。</div>
-            </div>
-          </div>
-          <div class="node-foot">
-            <button type="button" class="detail-toggle">▸ 展開拍攝清單</button>
-            <span class="node-time" data-time="S2-1"></span>
-          </div>
-          <div class="node-details">
-            <ul class="detail-list">
-              <li>截圖 AutoCAD 電極圖案（標註通道長 L、寬 W、電極間距）。</li>
-              <li>實體遮罩實拍（對比硬幣/尺規），報告時強調自行設計與開孔精度。</li>
-            </ul>
-            <div class="memo-wrap">
-              <label class="memo-label">本機實驗備註：</label>
-              <textarea class="memo-input" data-memo="S2-1" placeholder="記錄遮罩尺寸參數..."></textarea>
-            </div>
-          </div>
-        </article>
-
-        <div class="node-arrow-h" data-after="S2-1">
-          <svg class="svg-h" width="38" height="24" viewBox="0 0 38 24"><line x1="2" y1="12" x2="29" y2="12" stroke="currentColor" stroke-width="2.2"/><polyline points="23,6 31,12 23,18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <svg class="svg-v" width="24" height="30" viewBox="0 0 24 30"><line x1="12" y1="2" x2="12" y2="22" stroke="currentColor" stroke-width="2.2"/><polyline points="6,17 12,24 18,17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-
-        <article class="flow-node is-urgent" data-id="S2-2" data-tags="report">
-          <div class="node-top">
-            <button type="button" class="check-btn" aria-label="勾選完成">✓</button>
-            <div class="node-main">
-              <div class="node-meta">
-                <span class="node-id">STEP 08</span>
-                <span class="tag report">期末報告必拍</span>
-              </div>
-              <div class="node-title">蒸鍍遮罩結果拍一下</div>
-              <div class="node-summary">拍下透過遮罩蒸鍍電極後的元件外觀與顯微鏡圖，確認電極邊緣清晰、無短路。</div>
-            </div>
-          </div>
-          <div class="node-foot">
-            <button type="button" class="detail-toggle">▸ 展開記錄重點</button>
-            <span class="node-time" data-time="S2-2"></span>
-          </div>
-          <div class="node-details">
-            <ul class="detail-list">
-              <li>記錄蒸鍍金屬種類、厚度（nm）與腔體真空度。</li>
-              <li>拍攝電極與 MoS₂ / GR 通道對準情形。</li>
-            </ul>
-            <div class="memo-wrap">
-              <label class="memo-label">本機實驗備註：</label>
-              <textarea class="memo-input" data-memo="S2-2" placeholder="記錄蒸鍍厚度與良率..."></textarea>
-            </div>
-          </div>
-        </article>
-
-        <div class="node-arrow-h" data-after="S2-2">
-          <svg class="svg-h" width="38" height="24" viewBox="0 0 38 24"><line x1="2" y1="12" x2="29" y2="12" stroke="currentColor" stroke-width="2.2"/><polyline points="23,6 31,12 23,18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <svg class="svg-v" width="24" height="30" viewBox="0 0 24 30"><line x1="12" y1="2" x2="12" y2="22" stroke="currentColor" stroke-width="2.2"/><polyline points="6,17 12,24 18,17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-
-        <article class="flow-node is-urgent" data-id="S2-3" data-tags="report sop">
-          <div class="node-top">
-            <button type="button" class="check-btn" aria-label="勾選完成">✓</button>
-            <div class="node-main">
-              <div class="node-meta">
-                <span class="node-id">STEP 09</span>
-                <span class="tag report">期末報告必拍</span>
-                <span class="tag cond">關鍵判準</span>
-              </div>
-              <div class="node-title">蒸鍍去測 IV 結果拍一下</div>
-              <div class="node-summary">量測暗電流 / 光電流 IV 曲線並拍照存檔；確認 <strong>MoS₂ 15 層 IV 是否成功</strong>以觸發台科大測試。</div>
-            </div>
-          </div>
-          <div class="node-foot">
-            <button type="button" class="detail-toggle">▸ 展開 IV 檢查點</button>
-            <span class="node-time" data-time="S2-3"></span>
-          </div>
-          <div class="node-details">
-            <ul class="detail-list">
-              <li>拍下探針台接點照與 IV 曲線畫面（Dark vs. Light）。</li>
-              <li>計算光暗電流比（On/Off ratio）與初步響應度 Responsivity (A/W)。</li>
-              <li>若 <strong>MoS₂ 15 層 IV 成功</strong> → 立即安排 Phase 04 台科大 Time Response！</li>
-            </ul>
-            <div class="memo-wrap">
-              <label class="memo-label">本機實驗備註：</label>
-              <textarea class="memo-input" data-memo="S2-3" placeholder="記錄暗電流、光電流與是否達標..."></textarea>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ARROW PHASE 2 -> PHASE 3 -->
-    <div class="phase-arrow">
-      <svg width="24" height="32" viewBox="0 0 24 32" style="color:var(--arrow)"><line x1="12" y1="0" x2="12" y2="24" stroke="currentColor" stroke-width="2.2"/><polyline points="6,19 12,26 18,19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span class="phase-arrow-label">進入光學與微結構表徵量測</span>
-    </div>
-
-    <!-- ════════════════ PHASE 3: 既有光譜與微結構量測 ════════════════ -->
-    <section class="phase-box" data-phase="P3">
-      <div class="phase-head">
-        <div class="phase-title-wrap">
-          <span class="phase-num">PHASE 03</span>
-          <h2 class="phase-title">光譜與微結構表徵（PL/Abs · Raman · TEM）</h2>
-        </div>
-        <span class="phase-progress" data-phase-prog="P3">0 / 3</span>
-      </div>
-
-      <div class="flow-row">
-        <article class="flow-node" data-id="S3-1" data-tags="sop">
-          <div class="node-top">
-            <button type="button" class="check-btn" aria-label="勾選完成">✓</button>
-            <div class="node-main">
-              <div class="node-meta">
-                <span class="node-id">STEP 10</span>
-                <span class="tag sop">iot.rkrint.com · 物理 204</span>
-              </div>
-              <div class="node-title">PL / Abs 光譜量測（HORIBA EzSpec）</div>
-              <div class="node-summary">暖機 30 min → PL (Ex 300 nm, Em 350–700 nm) → Abs (200–800 nm, Y 橫放) → Acetone+ISO 清洗。</div>
-            </div>
-          </div>
-          <div class="node-foot">
-            <button type="button" class="detail-toggle">▸ 展開 EzSpec 參數表</button>
-            <span class="node-time" data-time="S3-1"></span>
-          </div>
-          <div class="node-details">
-            <table class="param-table">
-              <thead><tr><th>項目</th><th>PL 發射光譜</th><th>Abs 吸收譜</th></tr></thead>
-              <tbody>
-                <tr><td>範圍</td><td>Ex 300 / Em 350–700 nm</td><td>200–800 nm</td></tr>
-                <tr><td>步進/帶通</td><td>0.5 nm / 5 nm</td><td>1 nm / 5 nm</td></tr>
-                <tr><td>積分/樣品</td><td>0.05 s / Y 朝自己</td><td>0.05 s / Y 橫放</td></tr>
-              </tbody>
-            </table>
-            <ul class="detail-list">
-              <li>物理 204 開機後先暖機 30 分鐘；測完倒掉 MoS₂ 並用 Acetone + ISO 清洗比色皿歸位。</li>
-            </ul>
-            <div class="memo-wrap">
-              <label class="memo-label">本機實驗備註：</label>
-              <textarea class="memo-input" data-memo="S3-1" placeholder="記錄 PL 峰值波長與吸收邊..."></textarea>
-            </div>
-          </div>
-        </article>
-
-        <div class="node-arrow-h" data-after="S3-1">
-          <svg class="svg-h" width="38" height="24" viewBox="0 0 38 24"><line x1="2" y1="12" x2="29" y2="12" stroke="currentColor" stroke-width="2.2"/><polyline points="23,6 31,12 23,18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <svg class="svg-v" width="24" height="30" viewBox="0 0 24 30"><line x1="12" y1="2" x2="12" y2="22" stroke="currentColor" stroke-width="2.2"/><polyline points="6,17 12,24 18,17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-
-        <article class="flow-node is-urgent" data-id="S3-2" data-tags="report sop">
-          <div class="node-top">
-            <button type="button" class="check-btn" aria-label="勾選完成">✓</button>
-            <div class="node-main">
-              <div class="node-meta">
-                <span class="node-id">STEP 11</span>
-                <span class="tag report">期末報告必放</span>
-              </div>
-              <div class="node-title">Raman Mapping</div>
-              <div class="node-summary">量測與輸出石墨烯（D/G/2D 峰）與 MoS₂（E¹₂g / A₁g）面掃描均勻度圖譜。</div>
-            </div>
-          </div>
-          <div class="node-foot">
-            <button type="button" class="detail-toggle">▸ 展開分析指標</button>
-            <span class="node-time" data-time="S3-2"></span>
-          </div>
-          <div class="node-details">
-            <ul class="detail-list">
-              <li>檢查 GR 的 <i>I</i><sub>2D</sub>/<i>I</i><sub>G</sub> 比值（確認層數）與 <i>I</i><sub>D</sub>/<i>I</i><sub>G</sub>（缺陷程度）。</li>
-              <li>檢查 MoS₂ 的 E¹₂g (~383 cm⁻¹) 與 A₁g (~405 cm⁻¹) 峰位差，確認薄膜均勻分佈。</li>
-            </ul>
-            <div class="memo-wrap">
-              <label class="memo-label">本機實驗備註：</label>
-              <textarea class="memo-input" data-memo="S3-2" placeholder="記錄 Raman 峰位與均勻度..."></textarea>
-            </div>
-          </div>
-        </article>
-
-        <div class="node-arrow-h" data-after="S3-2">
-          <svg class="svg-h" width="38" height="24" viewBox="0 0 38 24"><line x1="2" y1="12" x2="29" y2="12" stroke="currentColor" stroke-width="2.2"/><polyline points="23,6 31,12 23,18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <svg class="svg-v" width="24" height="30" viewBox="0 0 24 30"><line x1="12" y1="2" x2="12" y2="22" stroke="currentColor" stroke-width="2.2"/><polyline points="6,17 12,24 18,17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-
-        <article class="flow-node is-urgent" data-id="S3-3" data-tags="report">
-          <div class="node-top">
-            <button type="button" class="check-btn" aria-label="勾選完成">✓</button>
-            <div class="node-main">
-              <div class="node-meta">
-                <span class="node-id">STEP 12</span>
-                <span class="tag report">期末報告必放</span>
-              </div>
-              <div class="node-title">TEM 結果整理</div>
-              <div class="node-summary">整理 MoS₂ QDs 粒徑統計直方圖、HR-TEM 晶格條紋間距與 SAED 繞射圖。</div>
-            </div>
-          </div>
-          <div class="node-foot">
-            <button type="button" class="detail-toggle">▸ 展開圖表要點</button>
-            <span class="node-time" data-time="S3-3"></span>
-          </div>
-          <div class="node-details">
-            <ul class="detail-list">
-              <li>標示比例尺（scale bar）、平均粒徑（nm）與晶格間距（如 MoS₂ (100) 約 0.27 nm）。</li>
-            </ul>
-            <div class="memo-wrap">
-              <label class="memo-label">本機實驗備註：</label>
-              <textarea class="memo-input" data-memo="S3-3" placeholder="記錄粒徑平均值與檔案位置..."></textarea>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ARROW PHASE 3 -> PHASE 4 -->
-    <div class="phase-arrow">
-      <svg width="24" height="32" viewBox="0 0 24 32" style="color:var(--arrow)"><line x1="12" y1="0" x2="12" y2="24" stroke="currentColor" stroke-width="2.2"/><polyline points="6,19 12,26 18,19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span class="phase-arrow-label">接下來要去做：進階鑑定、條件分支與重測迴圈</span>
-    </div>
-
-    <!-- ════════════════ PHASE 4: 接下來要去做 ════════════════ -->
-    <section class="phase-box" data-phase="P4">
-      <div class="phase-head">
-        <div class="phase-title-wrap">
-          <span class="phase-num">PHASE 04</span>
-          <h2 class="phase-title">接下來要去做（XPS · Interface · 台科大 · Stability · 中央 XRD）</h2>
-        </div>
-        <span class="phase-progress" data-phase-prog="P4">0 / 5</span>
-      </div>
-
-      <div class="branch-grid">
-        <!-- Branch Left: Material & Interface Analysis -->
-        <div class="branch-col">
-          <article class="flow-node is-urgent" data-id="S4-1" data-tags="report">
-            <div class="node-top">
-              <button type="button" class="check-btn" aria-label="勾選完成">✓</button>
-              <div class="node-main">
-                <div class="node-meta">
-                  <span class="node-id">STEP 13</span>
-                  <span class="tag report">接下來要做</span>
-                </div>
-                <div class="node-title">XPS 分析</div>
-                <div class="node-summary">分析 Mo 3d、S 2p、C 1s 鍵結態（確認 Mo⁴⁺/Mo⁶⁺ 氧化比例與硫空缺狀態）。</div>
-              </div>
-            </div>
-            <div class="node-foot">
-              <button type="button" class="detail-toggle">▸ 展開分析重點</button>
-              <span class="node-time" data-time="S4-1"></span>
-            </div>
-            <div class="node-details">
-              <ul class="detail-list">
-                <li>Mo 3d₅/₂ (~229 eV) 與 Mo 3d₃/₂ (~232 eV) 確認 2H-MoS₂ 相，留意 ~235.5 eV 是否出現 MoO₃ 氧化峰。</li>
-                <li>S 2p₃/₂ (~162 eV) 與 S 2p₁/₂ (~163 eV) 驗證 S/Mo 化學計量比。</li>
-              </ul>
-              <div class="memo-wrap">
-                <label class="memo-label">本機實驗備註：</label>
-                <textarea class="memo-input" data-memo="S4-1" placeholder="記錄 XPS 擬合結果..."></textarea>
-              </div>
-            </div>
-          </article>
-
-          <div class="node-arrow-v" data-after="S4-1">
-            <svg width="24" height="28" viewBox="0 0 24 28"><line x1="12" y1="2" x2="12" y2="20" stroke="currentColor" stroke-width="2.2"/><polyline points="6,15 12,22 18,15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-
-          <article class="flow-node is-conditional" data-id="S4-2" data-tags="report">
-            <div class="node-top">
-              <button type="button" class="check-btn" aria-label="勾選完成">✓</button>
-              <div class="node-main">
-                <div class="node-meta">
-                  <span class="node-id">STEP 14</span>
-                  <span class="tag cond">看能否報告前做完</span>
-                </div>
-                <div class="node-title">MoS₂ / GR 有沒有 Interface 驗證</div>
-                <div class="node-summary">確認 MoS₂ 與石墨烯之間是否形成有效異質接面（能帶對齊 / 載子轉移 / PL 淬滅或 Raman 位移）。</div>
-              </div>
-            </div>
-            <div class="node-foot">
-              <button type="button" class="detail-toggle">▸ 展開驗證方法</button>
-              <span class="node-time" data-time="S4-2"></span>
-            </div>
-            <div class="node-details">
-              <ul class="detail-list">
-                <li><strong>光學佐證：</strong>比較純 MoS₂ 與 MoS₂/GR 的 PL 強度（若有界面電荷轉移，PL 會明顯淬滅）。</li>
-                <li><strong>結構/化學佐證：</strong>檢查 Raman 峰位位移或 XPS 結合能偏移，若報告前來不及可列為 Future Work。</li>
-              </ul>
-              <div class="memo-wrap">
-                <label class="memo-label">本機實驗備註：</label>
-                <textarea class="memo-input" data-memo="S4-2" placeholder="記錄目前進度或是否來得及..."></textarea>
-              </div>
-            </div>
-          </article>
-
-          <div class="node-arrow-v" data-after="S4-2">
-            <span class="arrow-tag">🔄 失敗檢討 → 改善重測迴圈</span>
-            <svg width="24" height="26" viewBox="0 0 24 26"><line x1="12" y1="2" x2="12" y2="18" stroke="currentColor" stroke-width="2.2"/><polyline points="6,13 12,20 18,13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-
-          <article class="flow-node is-urgent" data-id="S4-5" data-tags="report">
-            <div class="node-top">
-              <button type="button" class="check-btn" aria-label="勾選完成">✓</button>
-              <div class="node-main">
-                <div class="node-meta">
-                  <span class="node-id">STEP 17</span>
-                  <span class="tag report">中央重測</span>
-                  <span class="tag cond">需寫失敗原因+改善</span>
-                </div>
-                <div class="node-title">中央測試 XRD 結果（重測 + 失敗分析與改善方案）</div>
-                <div class="node-summary">說明上次 XRD 失敗原因（例如膜太薄、結晶度不足或訊雜比過低）、本次改善作法，再去中央重測並拍照。</div>
-              </div>
-            </div>
-            <div class="node-foot">
-              <button type="button" class="detail-toggle">▸ 展開失敗檢討與改善紀錄</button>
-              <span class="node-time" data-time="S4-5"></span>
-            </div>
-            <div class="node-details">
-              <ul class="detail-list">
-                <li><strong>報告必講三件事：</strong>① 上次為何失敗 ② 這次做了什麼改善（如增加滴塗量/掠角 GIXRD/控溫結晶） ③ 預約去中央重測與新圖譜。</li>
-              </ul>
-              <div class="memo-wrap">
-                <label class="memo-label">上次 XRD 失敗原因 & 本次改善對策（自動儲存）：</label>
-                <textarea class="memo-input" data-memo="S4-5" placeholder="例如：上次因薄膜過薄導致 (002) 訊號被基板掩蓋，本次改增加層數並使用 GIXRD 重測..."></textarea>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <!-- Branch Right: Device Optoelectronic Testing -->
-        <div class="branch-col">
-          <div class="node-arrow-v" data-after="S2-3" style="padding-top:0">
-            <span class="arrow-tag">⚡ IF：MoS₂ 15 層 IV 成功才觸發</span>
-            <svg width="24" height="26" viewBox="0 0 24 26"><line x1="12" y1="2" x2="12" y2="18" stroke="currentColor" stroke-width="2.2"/><polyline points="6,13 12,20 18,13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-
-          <article class="flow-node is-conditional" data-id="S4-3" data-tags="report">
-            <div class="node-top">
-              <button type="button" class="check-btn" aria-label="勾選完成">✓</button>
-              <div class="node-main">
-                <div class="node-meta">
-                  <span class="node-id">STEP 15</span>
-                  <span class="tag cond">IF IV 15層成功</span>
-                  <span class="tag report">台科大量測</span>
-                </div>
-                <div class="node-title">台科大 Test Time Response</div>
-                <div class="node-summary">確認 MoS₂ 15 層 IV 成功後，帶元件至台科大量測光開關時間響應（τ_rise / τ_decay）。</div>
-              </div>
-            </div>
-            <div class="node-foot">
-              <button type="button" class="detail-toggle">▸ 展開量測清單</button>
-              <span class="node-time" data-time="S4-3"></span>
-            </div>
-            <div class="node-details">
-              <ul class="detail-list">
-                <li>量測多週期 On/Off 光電流波形，擷取 10%→90% 上升時間 (τ_rise) 與 90%→10% 下降時間 (τ_decay)。</li>
-                <li>記錄入射光波長、光功率密度 (mW/cm²) 與偏壓 V_ds。</li>
-              </ul>
-              <div class="memo-wrap">
-                <label class="memo-label">本機實驗備註：</label>
-                <textarea class="memo-input" data-memo="S4-3" placeholder="記錄預約日期、τ_rise / τ_decay 數值..."></textarea>
-              </div>
-            </div>
-          </article>
-
-          <div class="node-arrow-v" data-after="S4-3">
-            <svg width="24" height="28" viewBox="0 0 24 28"><line x1="12" y1="2" x2="12" y2="20" stroke="currentColor" stroke-width="2.2"/><polyline points="6,15 12,22 18,15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-
-          <article class="flow-node is-urgent" data-id="S4-4" data-tags="report">
-            <div class="node-top">
-              <button type="button" class="check-btn" aria-label="勾選完成">✓</button>
-              <div class="node-main">
-                <div class="node-meta">
-                  <span class="node-id">STEP 16</span>
-                  <span class="tag report">接下來要做</span>
-                </div>
-                <div class="node-title">測試 Stability Test（穩定度測試）</div>
-                <div class="node-summary">執行長時間連續開關光循環、環境放置穩定度或可撓彎折穩定度測試，驗證元件可靠度。</div>
-              </div>
-            </div>
-            <div class="node-foot">
-              <button type="button" class="detail-toggle">▸ 展開測試項目</button>
-              <span class="node-time" data-time="S4-4"></span>
-            </div>
-            <div class="node-details">
-              <ul class="detail-list">
-                <li><strong>光循環穩定度：</strong>連續多週期開關光，計算光電流衰減率（目標 &lt; 10%）。</li>
-                <li><strong>環境/機械穩定度：</strong>記錄放置數天後或彎折前後之光暗電流變化，對標文獻表現。</li>
-              </ul>
-              <div class="memo-wrap">
-                <label class="memo-label">本機實驗備註：</label>
-                <textarea class="memo-input" data-memo="S4-4" placeholder="記錄測試時長、衰減百分比..."></textarea>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ARROW PHASE 4 -> PHASE 5 -->
-    <div class="phase-arrow">
-      <svg width="24" height="32" viewBox="0 0 24 32" style="color:var(--arrow)"><line x1="12" y1="0" x2="12" y2="24" stroke="currentColor" stroke-width="2.2"/><polyline points="6,19 12,26 18,19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span class="phase-arrow-label">匯入文獻比較 → 完成期末報告</span>
-    </div>
-
-    <!-- ════════════════ PHASE 5: 文獻補齊與期末報告收尾 ════════════════ -->
-    <section class="phase-box" data-phase="P5">
-      <div class="phase-head">
-        <div class="phase-title-wrap">
-          <span class="phase-num">PHASE 05</span>
-          <h2 class="phase-title">文獻補齊（Flexible MoS₂ Paper）& 期末報告總整</h2>
-        </div>
-        <span class="phase-progress" data-phase-prog="P5">0 / 2</span>
-      </div>
-
-      <div class="flow-seq">
-        <article class="flow-node is-urgent is-open" data-id="S5-1" data-tags="report">
-          <div class="node-top">
-            <button type="button" class="check-btn" aria-label="勾選完成">✓</button>
-            <div class="node-main">
-              <div class="node-meta">
-                <span class="node-id">STEP 18</span>
-                <span class="tag report">原本缺少</span>
-                <span class="tag paper">AI 已補齊參考文獻</span>
-              </div>
-              <div class="node-title">補齊 Flexible 材料 MoS₂ 光感測器 Paper 資料</div>
-              <div class="node-summary">已幫你整理 4 篇/類核心 Flexible MoS₂ & GR/MoS₂ 光感測器文獻參數（PET / PI 基板、響應度、彎折半徑），可直接引用到簡報比較表！</div>
-            </div>
-          </div>
-          <div class="node-foot">
-            <button type="button" class="detail-toggle">▾ 收合 Paper 資料表</button>
-            <span class="node-time" data-time="S5-1"></span>
-          </div>
-          <div class="node-details">
-            <div class="paper-grid">
-              <div class="paper-card">
-                <h4>1. De Fazio et al. · ACS Nano (2016)</h4>
-                <div class="p-meta">DOI: 10.1021/acsnano.6b05109 · PET 基板 · CVD GR/MoS₂</div>
-                <p>大面積濕法轉移 CVD 單層石墨烯 + MoS₂ 至 <strong>PET 軟性基板</strong>。外部響應度 <strong>45.5 A/W</strong>（內部 570 A/W @ 642 nm）、光增益 4×10⁵、操作電壓 &lt;1 V、彎折半徑至 <strong>1.4 cm</strong> 仍維持穩定，且具半透明特性。</p>
-              </div>
-              <div class="paper-card">
-                <h4>2. Schneider et al. · ACS Photonics (2020)</h4>
-                <div class="p-meta">PI 聚醯亞胺基板 · MOVPE Few-layer MoS₂</div>
-                <p>將可量產 MOVPE 少層 MoS₂ 轉移至耐高溫 <strong>PI 軟性基板</strong>，具閘極調控特性，響應度達 <strong>150–920 A/W</strong>、偵測率約 <strong>10¹² Jones</strong>，在機械彎折下維持穩定，適用穿戴式與 IoT 感測。</p>
-              </div>
-              <div class="paper-card">
-                <h4>3. Maity et al. · ACS Appl. Electron. Mater. (2023)</h4>
-                <div class="p-meta">軟性基板 · MoS₂ / Fluorographene vdW 異質結</div>
-                <p>利用軟性基板彎折產生的機械應變（strain engineering）調控 2D 異質接面能帶與電荷轉移動力學，大幅提升環境穩定度與抗重複彎折疲勞能力。</p>
-              </div>
-              <div class="paper-card">
-                <h4>4. 0D/2D MoS₂ QDs + Graphene 混合架構綜述</h4>
-                <div class="p-meta">PET / PEN / PI · Photogating 協同機制</div>
-                <p><strong>核心論點（最適合寫進報告）：</strong>GR 具極高遷移率但吸光率僅 ~2.3%；MoS₂ QDs 作為寬頻吸光天線（UV–Vis–NIR），光生載子注入 GR 通道產生高光導增益（Responsivity 可達 10²–10³ A/W），但存在響應度與速度的 trade-off，透過介面與層數（如 15 層）最佳化可兼顧速度與靈敏度。</p>
-              </div>
-            </div>
-            <div class="memo-wrap">
-              <label class="memo-label">本機文獻補充筆記：</label>
-              <textarea class="memo-input" data-memo="S5-1" placeholder="記錄要放入 PPT 的引用頁碼或比較數據..."></textarea>
-            </div>
-          </div>
-        </article>
-
-        <div class="node-arrow-v" data-after="S5-1">
-          <svg width="24" height="28" viewBox="0 0 24 28"><line x1="12" y1="2" x2="12" y2="20" stroke="currentColor" stroke-width="2.2"/><polyline points="6,15 12,22 18,15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-
-        <article class="flow-node is-urgent" data-id="S5-2" data-tags="report">
-          <div class="node-top">
-            <button type="button" class="check-btn" aria-label="勾選完成">✓</button>
-            <div class="node-main">
-              <div class="node-meta">
-                <span class="node-id">STEP 19 · FINAL</span>
-                <span class="tag report">最終交付</span>
-              </div>
-              <div class="node-title">整合物聯網期末報告簡報 & 最終檢核</div>
-              <div class="node-summary">串聯：Flexible MoS₂ 文獻動機 → GR/MoS₂ SOP 製備 → AutoCAD 遮罩/蒸鍍/IV → Raman/TEM/PL/XPS → 台科大/Stability/XRD 改善對照。</div>
-            </div>
-          </div>
-          <div class="node-foot">
-            <button type="button" class="detail-toggle">▸ 展開簡報章節建議</button>
-            <span class="node-time" data-time="S5-2"></span>
-          </div>
-          <div class="node-details">
-            <ul class="detail-list">
-              <li><strong>Ch.1 動機與文獻：</strong>Flexible MoS₂ / GR 光感測器 Paper 比較表（PET vs PI、Responsivity、彎折性）。</li>
-              <li><strong>Ch.2 製程與亮點：</strong>CVD GR + MoS₂ QDs SOP、不同比例 GR 轉移 Demo、自畫 AutoCAD 遮罩與蒸鍍實拍。</li>
-              <li><strong>Ch.3 材料分析：</strong>PL/Abs、Raman Mapping、TEM、XPS、MoS₂/GR Interface、中央 XRD 失敗檢討與改善前後對照。</li>
-              <li><strong>Ch.4 元件電性：</strong>蒸鍍 IV 曲線、台科大 Time Response（若 15 層達標）、Stability Test 與結論。</li>
-            </ul>
-            <div class="memo-wrap">
-              <label class="memo-label">報告繳交/簡報備註：</label>
-              <textarea class="memo-input" data-memo="S5-2" placeholder="記錄報告日期、分工或待補圖表..."></textarea>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-  </div>
-
   <footer class="footer">
-    <div>LOCAL STORAGE AUTO-SAVE ENABLED · <a href="https://iot.rkrint.com" target="_blank" rel="noopener">iot.rkrint.com LAB SOP</a></div>
+    本機自動儲存 (localStorage) · 滑鼠移到任一節點可高亮前後連線 · <a href="https://iot.rkrint.com" target="_blank" rel="noopener">iot.rkrint.com</a>
   </footer>
 </main>
 
-<div class="toast" id="toast">已儲存至本機</div>
+<!-- PAPER REFERENCE MODAL -->
+<div class="modal-backdrop" id="paperModal" role="dialog" aria-modal="true" aria-labelledby="paperModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="paperModalTitle">📄 Flexible 材料 MoS₂ 光感測器 Paper 參考資料</h3>
+      <button type="button" class="close-btn" id="closePaperModal">✕ 關閉</button>
+    </div>
+    <div class="paper-list">
+      <div class="paper-item">
+        <h4>1. De Fazio et al. — ACS Nano (2016)</h4>
+        <div class="meta">DOI: 10.1021/acsnano.6b05109 · PET 軟性基板 · CVD GR / MoS₂</div>
+        <p>大面積濕法轉移 CVD 單層石墨烯 + MoS₂ 至 <strong>PET</strong> 基板。外部響應度 <strong>45.5 A/W</strong>（內部 570 A/W @ 642 nm）、光增益 4×10⁵、操作電壓 &lt;1 V，彎折半徑至 <strong>1.4 cm</strong> 仍穩定運作。</p>
+      </div>
+      <div class="paper-item">
+        <h4>2. Schneider et al. — ACS Photonics (2020)</h4>
+        <div class="meta">PI 聚醯亞胺基板 · MOVPE Few-layer MoS₂</div>
+        <p>可量產少層 MoS₂ 轉移至耐高溫 <strong>PI</strong> 軟性基板，響應度達 <strong>150–920 A/W</strong>、偵測率約 <strong>10¹² Jones</strong>，具機械彎折穩定性，適合穿戴式與 IoT 光感測。</p>
+      </div>
+      <div class="paper-item">
+        <h4>3. Maity et al. — ACS Appl. Electron. Mater. (2023)</h4>
+        <div class="meta">軟性基板 · MoS₂ / Fluorographene vdW 異質結</div>
+        <p>利用軟性基板彎折應變（strain engineering）調控 2D 異質接面能帶與電荷轉移，顯著強化抗環境衰退與重複彎折穩定度。</p>
+      </div>
+      <div class="paper-item">
+        <h4>4. 0D/2D MoS₂ QDs + Graphene 協同機制（報告核心論述）</h4>
+        <div class="meta">PET / PEN / PI · Photogating 高增益架構</div>
+        <p>GR 遷移率極高但吸光率僅 ~2.3%；MoS₂ QDs 作為寬頻吸光天線（UV–Vis–NIR），光生載子注入 GR 通道放大光電流（Responsivity 可達 10²–10³ A/W）。透過控制 MoS₂ 層數（如 15 層）與界面品質，可在高響應度與響應速度之間取得平衡。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">已存本機</div>
 
 <script>
 (function(){
-  const STORAGE_KEY = 'iot_flow_state_v1';
+  const STORAGE_KEY = 'iot_flow_v2';
   const THEME_KEY = 'iot-flow-theme';
   const VIEW_KEY = 'iot-flow-view';
 
+  // Directed graph edges: [fromId, toId, isCross, optionalLabel]
+  const EDGES = [
+    // Col 1: GR downward
+    ['gr-make',   'gr-demo',      false, ''],
+    ['gr-demo',   'raman',        false, ''],
+    ['raman',     'final-report', false, ''],
+
+    // Col 2: MoS2 downward
+    ['mos2-make', 'mos2-pl',      false, ''],
+    ['mos2-pl',   'interface',    false, ''],
+    ['interface', 'final-report', false, ''],
+
+    // Col 3: Mask & Device downward
+    ['cad-mask',  'evap-mask',    false, ''],
+    ['evap-mask', 'iv-test',      false, ''],
+    ['iv-test',   'stability',    false, ''],
+    ['stability', 'final-report', false, ''],
+
+    // Col 4: Characterization & Paper downward
+    ['mos2-tem',  'xps',          false, ''],
+    ['xps',       'final-report', false, ''],
+    ['paper-flex','final-report', false, ''],
+
+    // Cross-lane intersections / merges (中間交錯結合)
+    ['gr-demo',   'interface',    true,  'GR×MoS₂ 結合'],
+    ['gr-demo',   'evap-mask',    true,  '元件結合'],
+    ['mos2-make', 'evap-mask',    true,  '成膜蒸鍍'],
+    ['mos2-make', 'mos2-tem',     true,  ''],
+    ['mos2-pl',   'xrd',          true,  ''],
+    ['xrd',       'final-report', false, ''],
+    ['iv-test',   'ntust-tr',     true,  'IF 15層成功'],
+    ['ntust-tr',  'stability',    true,  ''],
+    ['ntust-tr',  'final-report', false, '']
+  ];
+
+  const CHECKABLE_IDS = [
+    'gr-make','mos2-make','cad-mask','paper-flex',
+    'gr-demo','mos2-pl','evap-mask','mos2-tem',
+    'raman','interface','iv-test','xps',
+    'xrd','ntust-tr','stability','final-report'
+  ];
+
   const state = loadState();
-  let currentFilter = 'all';
-  let allExpanded = false;
+  let hoveredNode = null;
 
   function loadState(){
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if(raw){
-        const parsed = JSON.parse(raw);
-        return {
-          done: parsed.done || {},
-          memos: parsed.memos || {}
-        };
+        const p = JSON.parse(raw);
+        return { done: p.done || {}, memos: p.memos || {} };
       }
     } catch(e){}
     return { done: {}, memos: {} };
@@ -1927,9 +1132,7 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       if(!silent) showToast('已自動儲存至本機');
-    } catch(e){
-      showToast('本機儲存失敗（請檢查隱私模式）');
-    }
+    } catch(e){}
   }
 
   let toastTimer = null;
@@ -1938,17 +1141,17 @@
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1600);
   }
 
-  function formatTime(ts){
+  function fmtTime(ts){
     if(!ts) return '';
     const d = new Date(ts);
-    const pad = n => String(n).padStart(2, '0');
-    return `✓ ${pad(d.getMonth()+1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    const p = n => String(n).padStart(2, '0');
+    return `✓ ${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
   }
 
-  /* ── PC / MOBILE AUTO & MANUAL LAYOUT SWITCHING ── */
+  /* ── AUTO PC / MOBILE PROPORTION SWITCHING ── */
   function applyView(){
     const mode = document.documentElement.getAttribute('data-view') || 'auto';
     const isNarrow = window.innerWidth < 860;
@@ -1961,69 +1164,146 @@
     document.querySelectorAll('[data-set-view]').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.setView === mode);
     });
-    const statView = document.getElementById('statViewMode');
-    if(statView){
-      statView.textContent = (effective === 'mobile' ? '手機' : 'PC') + (mode === 'auto' ? ' (自動)' : '');
-    }
+    requestAnimationFrame(drawArrows);
   }
 
-  /* ── THEME SWITCHING ── */
   function applyTheme(t){
     document.documentElement.setAttribute('data-theme', t);
     try { localStorage.setItem(THEME_KEY, t); } catch(e){}
     document.querySelectorAll('[data-set-theme]').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.setTheme === t);
     });
+    requestAnimationFrame(drawArrows);
   }
 
-  /* ── RENDER CHECKMARKS, ARROWS, PROGRESS ── */
-  function render(){
-    const nodes = Array.from(document.querySelectorAll('.flow-node'));
-    let doneCount = 0;
+  /* ── DRAW REAL SVG ARROWS BETWEEN NODES ── */
+  function drawArrows(){
+    const svg = document.getElementById('flowSvg');
+    const stage = document.getElementById('stageWrap');
+    const stageRect = stage.getBoundingClientRect();
+    const isMobile = document.body.classList.contains('layout-mobile');
 
-    nodes.forEach(node => {
-      const id = node.dataset.id;
-      const doneTs = state.done[id];
-      const isDone = Boolean(doneTs);
-      if(isDone) doneCount++;
+    svg.setAttribute('viewBox', `0 0 ${stageRect.width} ${stageRect.height}`);
+    svg.innerHTML = `
+      <defs>
+        <marker id="arr-def" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="var(--arrow)" />
+        </marker>
+        <marker id="arr-cross" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="var(--arrow-cross)" />
+        </marker>
+        <marker id="arr-done" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="var(--arrow-done)" />
+        </marker>
+        <marker id="arr-hi" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+          <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="var(--arrow-hi)" />
+        </marker>
+      </defs>
+    `;
 
-      node.classList.toggle('is-done', isDone);
-      const timeEl = node.querySelector(`[data-time="${id}"]`);
-      if(timeEl) timeEl.textContent = isDone ? formatTime(doneTs) : '';
+    const ns = 'http://www.w3.org/2000/svg';
 
-      // Filter dimming
-      let match = true;
-      if(currentFilter === 'todo') match = !isDone;
-      else if(currentFilter === 'done') match = isDone;
-      else if(currentFilter === 'report') match = (node.dataset.tags || '').includes('report');
-      node.classList.toggle('hidden-by-filter', !match);
-    });
+    EDGES.forEach(([fromId, toId, isCross, label]) => {
+      const a = document.querySelector(`.node[data-id="${fromId}"]`);
+      const b = document.querySelector(`.node[data-id="${toId}"]`);
+      if(!a || !b) return;
+      const ra = a.getBoundingClientRect();
+      const rb = b.getBoundingClientRect();
+      if(ra.width === 0 || rb.width === 0) return;
 
-    // Color outgoing arrows green when preceding node is done
-    document.querySelectorAll('[data-after]').forEach(arrow => {
-      const id = arrow.dataset.after;
-      arrow.classList.toggle('done', Boolean(state.done[id]));
-    });
+      const ax = ra.left - stageRect.left + ra.width / 2;
+      const ay = ra.bottom - stageRect.top;
+      const bx = rb.left - stageRect.left + rb.width / 2;
+      const by = rb.top - stageRect.top;
 
-    // Phase progress badges
-    document.querySelectorAll('[data-phase]').forEach(phaseEl => {
-      const p = phaseEl.dataset.phase;
-      const pNodes = Array.from(phaseEl.querySelectorAll('.flow-node'));
-      const pDone = pNodes.filter(n => Boolean(state.done[n.dataset.id])).length;
-      const badge = phaseEl.querySelector(`[data-phase-prog="${p}"]`);
-      if(badge){
-        badge.textContent = `${pDone} / ${pNodes.length}`;
-        badge.classList.toggle('all-done', pDone === pNodes.length && pNodes.length > 0);
+      let d = '';
+      let lx = (ax + bx) / 2;
+      let ly = (ay + by) / 2;
+
+      // Same-row horizontal connection (e.g., ntust-tr -> stability)
+      if(Math.abs(ra.top - rb.top) < 35){
+        const rightGoing = bx > ax;
+        const sx = rightGoing ? (ra.right - stageRect.left) : (ra.left - stageRect.left);
+        const sy = ra.top - stageRect.top + ra.height / 2;
+        const ex = rightGoing ? (rb.left - stageRect.left) : (rb.right - stageRect.left);
+        const ey = rb.top - stageRect.top + rb.height / 2;
+        d = `M ${sx} ${sy} L ${ex} ${ey}`;
+        lx = (sx + ex) / 2;
+        ly = sy - 10;
+      } else {
+        // Downward or cross-lane cubic bezier
+        const dy = Math.max(24, by - ay);
+        // Slightly spread target X when multiple arrows enter final-report
+        let targetX = bx;
+        if(toId === 'final-report'){
+          targetX = Math.max(rb.left - stageRect.left + 26, Math.min(rb.right - stageRect.left - 26, ax));
+        }
+        const c1y = ay + dy * 0.48;
+        const c2y = by - dy * 0.48;
+        d = `M ${ax} ${ay} C ${ax} ${c1y}, ${targetX} ${c2y}, ${targetX} ${by - 2}`;
+        lx = (ax + targetX) / 2;
+        ly = ay + dy * 0.46;
+      }
+
+      const isDone = Boolean(state.done[fromId]);
+      const isHi = hoveredNode && (hoveredNode === fromId || hoveredNode === toId);
+      const isDim = hoveredNode && !isHi;
+
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', d);
+      let cls = 'edge-path';
+      if(isCross) cls += ' is-cross';
+      if(isDone) cls += ' is-done';
+      if(isHi) cls += ' is-hi';
+      if(isDim) cls += ' is-dim';
+      path.setAttribute('class', cls);
+
+      const markerId = isHi ? 'arr-hi' : (isDone ? 'arr-done' : (isCross ? 'arr-cross' : 'arr-def'));
+      path.setAttribute('marker-end', `url(#${markerId})`);
+      svg.appendChild(path);
+
+      // Optional pill label on key cross-lane arrows (PC or highlighted)
+      if(label && (!isMobile || isHi)){
+        const g = document.createElementNS(ns, 'g');
+        if(isDim) g.setAttribute('opacity', '0.18');
+        const w = label.length * 8.5 + 14;
+        const rect = document.createElementNS(ns, 'rect');
+        rect.setAttribute('x', lx - w / 2);
+        rect.setAttribute('y', ly - 9);
+        rect.setAttribute('width', w);
+        rect.setAttribute('height', 18);
+        rect.setAttribute('rx', 9);
+        rect.setAttribute('class', 'edge-label-bg');
+        const txt = document.createElementNS(ns, 'text');
+        txt.setAttribute('x', lx);
+        txt.setAttribute('y', ly);
+        txt.setAttribute('class', 'edge-label-text');
+        txt.textContent = label;
+        g.appendChild(rect);
+        g.appendChild(txt);
+        svg.appendChild(g);
       }
     });
+  }
 
-    // Global progress bar
-    const total = nodes.length;
-    const pct = total ? Math.round((doneCount / total) * 100) : 0;
+  function render(){
+    let doneCount = 0;
+    CHECKABLE_IDS.forEach(id => {
+      const node = document.querySelector(`.node[data-id="${id}"]`);
+      if(!node) return;
+      const ts = state.done[id];
+      const ok = Boolean(ts);
+      if(ok) doneCount++;
+      node.classList.toggle('is-done', ok);
+      const tsEl = node.querySelector(`[data-ts="${id}"]`);
+      if(tsEl) tsEl.textContent = ok ? fmtTime(ts) : '';
+    });
+
+    const total = CHECKABLE_IDS.length;
+    const pct = Math.round((doneCount / total) * 100);
     document.getElementById('progressFill').style.width = pct + '%';
     document.getElementById('progressText').textContent = `${doneCount} / ${total} (${pct}%)`;
-    document.getElementById('statDone').textContent = doneCount;
-    document.getElementById('statRemain').textContent = total - doneCount;
+    requestAnimationFrame(drawArrows);
   }
 
   function toggleNode(id){
@@ -2033,25 +1313,29 @@
     render();
   }
 
-  /* ── BIND EVENTS ── */
-  document.querySelectorAll('.flow-node').forEach(node => {
-    const id = node.dataset.id;
-    const checkBtn = node.querySelector('.check-btn');
-    const titleEl = node.querySelector('.node-title');
-    const toggleBtn = node.querySelector('.detail-toggle');
+  /* ── EVENTS ── */
+  CHECKABLE_IDS.forEach(id => {
+    const node = document.querySelector(`.node[data-id="${id}"]`);
+    if(!node) return;
+    const chk = node.querySelector('.chk');
+    const title = node.querySelector('.node-title');
+    if(chk) chk.addEventListener('click', () => toggleNode(id));
+    if(title) title.addEventListener('click', () => toggleNode(id));
 
-    checkBtn.addEventListener('click', () => toggleNode(id));
-    titleEl.addEventListener('click', () => toggleNode(id));
+    node.addEventListener('mouseenter', () => { hoveredNode = id; drawArrows(); });
+    node.addEventListener('mouseleave', () => { hoveredNode = null; drawArrows(); });
 
-    if(toggleBtn){
-      toggleBtn.addEventListener('click', () => {
-        const opened = node.classList.toggle('is-open');
-        toggleBtn.textContent = opened ? '▾ 收合細節' : '▸ 展開細節';
+    const memoBtn = node.querySelector('[data-toggle-memo]');
+    if(memoBtn){
+      memoBtn.addEventListener('click', () => {
+        const opened = node.classList.toggle('memo-open');
+        memoBtn.textContent = opened ? '− 收合備註' : '+ 備註';
+        requestAnimationFrame(drawArrows);
       });
     }
   });
 
-  // Memos (load + autosave with debounce)
+  // Memos
   let memoTimer = null;
   document.querySelectorAll('[data-memo]').forEach(ta => {
     const id = ta.dataset.memo;
@@ -2059,11 +1343,20 @@
     ta.addEventListener('input', () => {
       state.memos[id] = ta.value;
       clearTimeout(memoTimer);
-      memoTimer = setTimeout(() => saveState(true), 350);
+      memoTimer = setTimeout(() => saveState(true), 300);
     });
   });
 
-  // View buttons
+  // Paper Modal
+  const modal = document.getElementById('paperModal');
+  const openPaper = () => modal.classList.add('open');
+  const closePaper = () => modal.classList.remove('open');
+  document.getElementById('btnPaperModal').addEventListener('click', openPaper);
+  document.querySelectorAll('[data-open-paper]').forEach(b => b.addEventListener('click', openPaper));
+  document.getElementById('closePaperModal').addEventListener('click', closePaper);
+  modal.addEventListener('click', e => { if(e.target === modal) closePaper(); });
+
+  // View & Theme switchers
   document.querySelectorAll('[data-set-view]').forEach(btn => {
     btn.addEventListener('click', () => {
       const v = btn.dataset.setView;
@@ -2072,80 +1365,56 @@
       applyView();
     });
   });
-  window.addEventListener('resize', applyView);
-
-  // Theme buttons
   document.querySelectorAll('[data-set-theme]').forEach(btn => {
     btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme));
   });
 
-  // Filters
-  document.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      currentFilter = btn.dataset.filter;
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
-      render();
-    });
-  });
-
-  // Expand / Collapse all
-  document.getElementById('btnExpandAll').addEventListener('click', () => {
-    allExpanded = !allExpanded;
-    document.querySelectorAll('.flow-node').forEach(node => {
-      node.classList.toggle('is-open', allExpanded);
-      const t = node.querySelector('.detail-toggle');
-      if(t) t.textContent = allExpanded ? '▾ 收合細節' : '▸ 展開細節';
-    });
-    document.getElementById('btnExpandAll').textContent = allExpanded ? '收合全部細節' : '展開全部細節';
-  });
-
-  // Export JSON
+  // Export / Import / Reset
   document.getElementById('btnExport').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `iot-flow-progress-${new Date().toISOString().slice(0,10)}.json`;
+    a.download = `iot-flow-${new Date().toISOString().slice(0,10)}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
-    showToast('已匯出進度 JSON');
+    showToast('已匯出進度');
   });
-
-  // Import JSON
   const importFile = document.getElementById('importFile');
   document.getElementById('btnImport').addEventListener('click', () => importFile.click());
   importFile.addEventListener('change', e => {
-    const file = e.target.files[0];
-    if(!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
+    const f = e.target.files[0];
+    if(!f) return;
+    const r = new FileReader();
+    r.onload = () => {
       try {
-        const parsed = JSON.parse(reader.result);
-        state.done = parsed.done || {};
-        state.memos = parsed.memos || {};
-        document.querySelectorAll('[data-memo]').forEach(ta => {
-          ta.value = state.memos[ta.dataset.memo] || '';
-        });
+        const p = JSON.parse(r.result);
+        state.done = p.done || {};
+        state.memos = p.memos || {};
+        document.querySelectorAll('[data-memo]').forEach(ta => ta.value = state.memos[ta.dataset.memo] || '');
         saveState(true);
         render();
         showToast('已匯入進度');
-      } catch(err){
-        showToast('JSON 格式錯誤');
-      }
+      } catch(err){ showToast('JSON 格式錯誤'); }
     };
-    reader.readAsText(file);
+    r.readAsText(f);
     importFile.value = '';
   });
-
-  // Reset
   document.getElementById('btnReset').addEventListener('click', () => {
-    if(!confirm('確定要清除所有已勾選的進度嗎？（實驗備註會保留）')) return;
+    if(!confirm('確定清除所有勾選進度？')) return;
     state.done = {};
     saveState(true);
     render();
-    showToast('已清除全部勾選');
+    showToast('已重置勾選');
   });
 
-  // Init
+  // Redraw SVG arrows on resize & font load
+  window.addEventListener('resize', applyView);
+  if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(() => requestAnimationFrame(drawArrows));
+  }
+  const ro = new ResizeObserver(() => requestAnimationFrame(drawArrows));
+  ro.observe(document.getElementById('flowGrid'));
+
   applyTheme(document.documentElement.getAttribute('data-theme') || 'mono');
   applyView();
   render();
